@@ -35,6 +35,7 @@ cities;
 // => ["Los Angeles", "New York", "San Francisco"]
 ```
 <br>
+
 #### `...` Spread Operator
 ```javascript
 const coolCities = ['New York', 'San Francisco'];
@@ -59,6 +60,7 @@ allCats;
 // => ["Hobbes", "Felix", "Tom", "Garfield"]
 ```
 <br>
+
 #### `.pop()` and `.shift()` (REMOVE) (Destructive)
 
 `.pop()`
@@ -225,7 +227,9 @@ days_new;
 days;
 // => ['Mon', 'Tue', 'Wed', 'Thu', Fri', 'Sat', 'Sun']
 ```
+
 <br>
+
 ***
 
 
