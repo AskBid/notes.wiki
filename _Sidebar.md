@@ -1,4 +1,4 @@
-- [the Three Pillars Concept](https://github.com/learn-co-curriculum/fewpjs-fewp-example)
+- [Front End](https://github.com/learn-co-curriculum/fewpjs-fewp-example)
 > - [Manipulating The DOM](https://github.com/AskBid/notes/wiki/Manipulating-The-DOM)
 > - [Events](https://github.com/AskBid/notes/wiki/Events)
 > - [Communicating w/ Server](https://github.com/AskBid/notes/wiki/Communicating-w--Server)
