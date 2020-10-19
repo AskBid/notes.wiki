@@ -1,4 +1,4 @@
-- Summary
+- [Summary](https://github.com/AskBid/notes/wiki)
 
 - [Front End](https://github.com/learn-co-curriculum/fewpjs-fewp-example)
 > - [Manipulating The DOM](https://github.com/AskBid/notes/wiki/Manipulating-The-DOM)
@@ -7,5 +7,5 @@
 - JS general
 > - [Arrays](https://github.com/AskBid/notes/wiki/Arrays)
 > - [Scope](https://github.com/AskBid/notes/wiki/Scope)
-> - Hoisting
-> - Objects 
+> - [Hoisting](https://github.com/AskBid/notes/wiki/Hoisting)
+> - [Objects](https://github.com/AskBid/notes/wiki/Objects)
