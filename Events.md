@@ -44,7 +44,7 @@ HTML5 now has a defer attribute for use in `<script>` tags:
 This functions in a similar way to DOMContentLoaded - the JavaScript code stored in index.js will be loaded up but won't execute until the HTML page completely loads.
 
 <br>
-<br>
+
 #### `event.preventDefault()`
 
 ```javascript
