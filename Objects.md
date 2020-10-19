@@ -130,7 +130,8 @@ meals;
 <br>
 
 #### Destructive Vs. Non-Destructive
->Destructive!
+> Destructive!
+
 ```js
 function destructivelyUpdateObject (obj, key, value) {
   obj[key] = value;
@@ -154,7 +155,8 @@ mondayMenu.salad;
 
 <br>
 
->Non-Destructive
+> Non-Destructive
+
 with the ES2015 spread operator, we can copy all of the old menu Object's properties into a new Object:
 
 ```js
