@@ -211,7 +211,7 @@ as someone may do:
 
 <br>
 
-####[Remove](https://developer.mozilla.org/en-US/docs/Web/API/Node/removeChild)
+#### [Remove](https://developer.mozilla.org/en-US/docs/Web/API/Node/removeChild)
 
 ```javascript
 ul.remove()
