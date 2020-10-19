@@ -3,7 +3,7 @@
 Scope is the concept of where something is available. 
 In JavaScript, scope is defined by where declared variables and methods are available within our code.
 
-![](https://camo.githubusercontent.com/5977c5be4557e4dd97343ddcc09de832160edd99/68747470733a2f2f637572726963756c756d2d636f6e74656e742e73332e616d617a6f6e6177732e636f6d2f7765622d646576656c6f706d656e742f6a732f7072696e6369706c65732f73636f70652d726561646d652f657865637574696f6e5f636f6e746578745f616e645f73636f70655f312e706e67 =250x)
+<img src="https://camo.githubusercontent.com/5977c5be4557e4dd97343ddcc09de832160edd99/68747470733a2f2f637572726963756c756d2d636f6e74656e742e73332e616d617a6f6e6177732e636f6d2f7765622d646576656c6f706d656e742f6a732f7072696e6369706c65732f73636f70652d726561646d652f657865637574696f6e5f636f6e746578745f616e645f73636f70655f312e706e67" width=500px)>
 
 **Top Tip:** If a variable or function is not declared inside a function or block, it's in the global execution context.
 
@@ -48,7 +48,7 @@ the scope chain allows us to access variables and functions declared in outer sc
 
 When that a function is invoked, it creates a new scope and retains a reference to the outer scope in which it was declared. Inside the new function's body, in addition to variables and functions declared in that function, we also have access to variables and functions declared in the outer scope.
 When the engine can't find a local match, it then goes looking in the outer scope and finds a match there.
-![](https://camo.githubusercontent.com/2801436899a233bf22b4ada7c5f4fe6ae05de8ae/68747470733a2f2f637572726963756c756d2d636f6e74656e742e73332e616d617a6f6e6177732e636f6d2f7765622d646576656c6f706d656e742f6a732f7072696e6369706c65732f73636f70652d636861696e2d726561646d652f6e65737465645f73636f70655f636861696e2e706e67 =250x)
+<img src="https://camo.githubusercontent.com/2801436899a233bf22b4ada7c5f4fe6ae05de8ae/68747470733a2f2f637572726963756c756d2d636f6e74656e742e73332e616d617a6f6e6177732e636f6d2f7765622d646576656c6f706d656e742f6a732f7072696e6369706c65732f73636f70652d636861696e2d726561646d652f6e65737465645f73636f70655f636861696e2e706e67" width=500px)>
 **NOTE:** The scope chain only goes in one direction. An outer scope does not have access to things declared in an inner scope. 
 two functions declared in the same scope do not have access to anything declared in the other's scope:
 
@@ -123,7 +123,7 @@ second();
 ```
 
 the assignment of myVar as 'Bar' is not visible to `first()`. This is because `second()` is not the parent scope of `first()`.
-![](https://camo.githubusercontent.com/a4c10ec68567474a742077c0db7baaad73ecda99/68747470733a2f2f637572726963756c756d2d636f6e74656e742e73332e616d617a6f6e6177732e636f6d2f7765622d646576656c6f706d656e742f6a732f7072696e6369706c65732f6c65786963616c2d73636f70696e672d726561646d652f6c65786963616c5f73636f70652e706e67=250x100)
+<img src="https://camo.githubusercontent.com/a4c10ec68567474a742077c0db7baaad73ecda99/68747470733a2f2f637572726963756c756d2d636f6e74656e742e73332e616d617a6f6e6177732e636f6d2f7765622d646576656c6f706d656e742f6a732f7072696e6369706c65732f6c65786963616c2d73636f70696e672d726561646d652f6c65786963616c5f73636f70652e706e67" width=500px)>
 
 `first()` is declared in the `global` scope, and, when it comes to the scope chain, JavaScript functions don't care where they are invoked. The only thing that matters is where they are declared. When we declare a new function, the function asks, "Where was I created?" The answer to that question is the outer environment (the outer scope) that gets stored in the new function's scope chain.
 
