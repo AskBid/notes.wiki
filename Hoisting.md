@@ -39,6 +39,7 @@ function myFunc () {
 
 The term for this process is hoisting because it feels a bit like your declarations are being hoisted, or raised, to the top of the current scope.
 
+<br>
 
 #### Best Variable Declaration Pratices
 > We're going to look at some of the hoisting issues caused by `var` because you will encounter this weirdness in legacy code. However, the fix is straightforward: use `const` and `let` and you'll have no variable hoisting issues.
@@ -102,6 +103,7 @@ myFunc();
 
 so the juice is that during compilation the variable get identified but remain `undefined`.
 
+<br>
 
 #### Precaution to Avoid Hoisting Problems
 
