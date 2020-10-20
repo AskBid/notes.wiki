@@ -9,3 +9,4 @@
 > - [Scope](https://github.com/AskBid/notes/wiki/Scope)
 > - [Hoisting](https://github.com/AskBid/notes/wiki/Hoisting)
 > - [Objects](https://github.com/AskBid/notes/wiki/Objects)
+> - [Objects](https://github.com/AskBid/notes/wiki/Iteration)
