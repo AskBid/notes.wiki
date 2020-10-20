@@ -274,6 +274,31 @@ delete wednesdayMenu.salad;
 wednesdayMenu;
 // => { cheesePlate: { soft: "Brie", semiSoft: "Fontina", hard: "Provolone" }, fries: "Sweet potato" }
 ```
+<br>
+
+#### Summary
+
+```js
+function updateDriverWithKeyAndValue(driver, key, value) {
+	return Object.assign({}, driver, { [key]: value })
+}
+
+function destructivelyUpdateDriverWithKeyAndValue(driver, key, value) {
+	driver[key] = value
+	return driver
+}
+
+function deleteFromDriverByKey(driver, key) {
+	const newDriver = { ...driver };
+	delete newDriver[key]
+	return newDriver
+}
+
+function destructivelyDeleteFromDriverByKey(driver, key) {
+	delete driver[key]
+	return driver
+}
+```
 
 <br>
 
