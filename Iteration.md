@@ -55,3 +55,5 @@ for (const key in address) {
 // LOG: NY
 // LOG: 10004
 ```
+
+As a general rule, don't use `for...in` with arrays because it iterates over the properties of an object in an arbitrary order ... one cannot depend on the seeming orderliness of iteration.
