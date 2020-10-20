@@ -7,6 +7,8 @@ for (const element of myArray) {
 }
 ```
 
+<br>
+
 #### `for...in`
 ```js
 for (const <KEY> in <OBJECT>) {
