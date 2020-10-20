@@ -254,14 +254,3 @@ exerciseDog('byron')
 
 // => ["Wake byron", "Walk to the park with byron"]
 ```
-
-<br>
-
-### `for...of`
-```js
-const myArray = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
-
-for (const element of myArray) {
-  console.log(element);
-}
-```
