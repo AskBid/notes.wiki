@@ -276,8 +276,3 @@ element.classList.add("the-room-is-on-fire");
 ```javascript
 element.id = "labrador"
 ```
-<br>
-
-#### Exercises
-
-[`Fetch()`, `appendChild()` and `createElement()`](https://github.com/AskBid/jsdom-fetch-dog-ceo-challenge-online-web-sp-000/blob/solution/src/index.js)
