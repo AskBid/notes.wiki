@@ -109,7 +109,17 @@ document.addEventListener('DOMContentLoaded', function() {
 
 ***
 
-####[Post Request with `fetch()`](https://github.com/AskBid/fewpjs-sending-data-with-fetch-online-web-sp-000#construct-a-post-request-using-fetch)
+#### Start JSON Server
+
+JSON server install and start up:
+```
+$ npm install -g json-server
+$ json-server --watch db.json
+```
+
+This will create a server storing all of our data with restful routes at http://localhost:3000/elements. You can also check out http://localhost:3000/elements/:id
+
+#### [Post Request with `fetch()`](https://github.com/AskBid/fewpjs-sending-data-with-fetch-online-web-sp-000#construct-a-post-request-using-fetch)
 
 `fetch()` take a JavaScript Object ({}) as the second argument. This Object can be given certain properties with certain values in order to change `fetch()`'s default behavior.
 
