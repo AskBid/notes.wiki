@@ -16,6 +16,7 @@ Using `fetch()`, we can include requests for data wherever we need to in our cod
 <br>
 
 #### [Use fetch()](https://github.com/learn-co-curriculum/fewpjs-use-fetch#introduction)
+[MDN](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/fetch#Parameters)
 
 If you think about it, [`fetch()` is a little browser in your browser](https://github.com/AskBid/fewpjs-sending-data-with-fetch-online-web-sp-000#introduction). You tell `fetch()` to go to a URL by passing it an argument e.g. `fetch("https://flatironschool.com")` and it makes a network request. You chain calls to `fetch()` with `then()`. Each `then()` call takes a callback function as its argument, based on actions in the callback function, we can display the content, update it, or inject it into the DOM.
 
@@ -57,7 +58,8 @@ fetch("string representing a URL to a data source")
 ```
 > the abov is actually very easy concepts made look more complicated than they are.
 
-here is a complete example:
+<br>
+#### Fetch normal examples:
 
 ```javascript
 fetch('http://api.open-notify.org/astros.json')
@@ -102,3 +104,64 @@ document.addEventListener('DOMContentLoaded', function() {
   fetchBooks()
 })
 ```
+
+<br>
+
+***
+
+####[Post Request with `fetch()`](https://github.com/AskBid/fewpjs-sending-data-with-fetch-online-web-sp-000#construct-a-post-request-using-fetch)
+
+`fetch()` take a JavaScript Object ({}) as the second argument. This Object can be given certain properties with certain values in order to change `fetch()`'s default behavior.
+
+```js
+fetch(destinationURL, configurationObject);
+```
+
+```js
+let formData = {
+  dogName: "Byron",
+  dogBreed: "Poodle"
+};
+
+let configObj = {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "Accept": "application/json"
+  },
+  body: JSON.stringify(formData)
+};
+
+fetch("http://localhost:3000/dogs", configObj)
+  .then(function(response) {
+    return response.json();
+  })
+  .then(function(object) {
+    console.log(object);
+  });
+```
+`body` needs to be a STRING as `fetch()` is still an HTTP request. For this reason the Object Data needs to be converted into JSON.
+
+<br>
+
+#### When Things Go Wrong: Using `catch()`
+
+When something goes wrong in a fetch() request, JavaScript will look down the chain of .then() calls for something very similar to a then() called a catch().
+```js
+fetch("http://localhost:3000/dogs", configObj)
+  .then(function(response) {
+    return response.json();
+  })
+  .then(function(object) {
+    console.log(object);
+  })
+  .catch(function(error) {
+    alert("Bad things! Ragnarők!");
+    console.log(error.message);
+  });
+```
+Sent to our JSON server from a page like index.html, we would receive a logged message:
+
+`Failed to execute 'fetch' on 'Window': Request with GET/HEAD method cannot have body.`
+
+`catch()` shows what otherwise would have been a silent error.
