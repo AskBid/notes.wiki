@@ -16,6 +16,9 @@ Using `fetch()`, we can include requests for data wherever we need to in our cod
 <br>
 
 #### [Use fetch()](https://github.com/learn-co-curriculum/fewpjs-use-fetch#introduction)
+
+If you think about it, fetch() is a little browser in your browser. You tell fetch() to go to a URL by passing it an argument e.g. fetch("https://flatironschool.com") and it makes a network request. You chain calls to fetch() with then(). Each then() call takes a callback function as its argument, based on actions in the callback function, we can display the content, update it, or inject it into the DOM.
+
 The fetch() function retrieves data. It's a global method on the window object.
 Here is a skeleton of how it works:
 
