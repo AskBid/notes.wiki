@@ -4,6 +4,8 @@ const card = document.createElement("div");
 card.className = 'card'
 container.appendChild(card)
 
+bttn.setAttribute('id', toy.id)
+
 document.addEventListener("DOMContentLoaded", () => { ...
 toyForm.addEventListener('submit', event => { 
     event.preventDefault(); 
