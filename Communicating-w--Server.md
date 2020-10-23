@@ -142,7 +142,7 @@ let configObj = {
   body: JSON.stringify(formData)
 };
 
-fetch("http://localhost:3000/dogs", configObj)
+fetch("http://localhost:3000/dogs", configObj) //this line is sufficient to POST the new item to db.json
   .then(function(response) {
     return response.json();
   })
