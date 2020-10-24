@@ -1,5 +1,9 @@
 ```js
 
+document.getElementById('specific_button')
+document.getElementsByClassName('banner_type_div')
+document.getElementsByTagName('div')
+
 const card = document.createElement("div");
 card.className = 'card'
 container.appendChild(card)
