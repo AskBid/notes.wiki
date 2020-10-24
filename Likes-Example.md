@@ -1,4 +1,4 @@
-schema of the basic addEventListener, fetch() and callback:
+schema of the basic `.addEventListener`, `fetch()`, `catch()` and `callback`:
 ```js
 const EMPTY_HEART = '♡'
 const FULL_HEART = '♥'
@@ -13,7 +13,7 @@ let articleHearts = document.querySelectorAll(".like");
 function likeCallback(e) {
   let heart = e.target;
   fetch("/bogus_url")
-    .then(function(serverMessage){
+    .then(function() {
        heart.innerText = heartStates[heart.innerText];
     })
     .catch(function(error) {
@@ -21,8 +21,8 @@ function likeCallback(e) {
     });
 }
 
-for (let glyph of articleHearts) {
-  glyph.addEventListener("click", likeCallback);
+for (let heart of articleHearts) {
+  heart.addEventListener("click", likeCallback);
 }
 ```
 
