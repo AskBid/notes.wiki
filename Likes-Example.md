@@ -1,8 +1,8 @@
 schema of the basic `.addEventListener`, `fetch()`, `catch()` and `callback`:
-- |addEventListener to all elements|
-- |when the event is triggered a Callback is fired|
-- |the Callback will `fetch()` something from the `db.json`|
-- |the Callback uses the `event.target` to identify which element the event was triggered from|
+- addEventListener to all elements
+- when the event is triggered a Callback is fired
+- the Callback will `fetch()` something from the `db.json`
+- `then()` we modify the DOM using `event.target` to identify which element the event was triggered from
 ```js
 const EMPTY_HEART = '♡'
 const FULL_HEART = '♥'
