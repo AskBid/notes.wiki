@@ -1,5 +1,7 @@
 - [Summary](https://github.com/AskBid/notes/wiki)
 
+- [List (cmd)](https://github.com/AskBid/notes/wiki/list)
+
 - [Examples](https://github.com/AskBid/notes/wiki/Examples)
 
 - [Front End](https://github.com/learn-co-curriculum/fewpjs-fewp-example)
