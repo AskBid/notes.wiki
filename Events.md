@@ -19,6 +19,13 @@ document.addEventListener("keydown", function(e) {
 ```
 press the left arrow key, we should see our console log `ArrowLeft` events. You can try it with other keys (`Shift`, `Control`, `ArrowRight`.
 
+an important concept is that of the `event.target`
+```js
+  element.addEventListener('click', function (event) {
+    event.target.innetText // shows the inner text of element
+  });
+```
+
 <br>
 
 #### `DOMContentLoaded` and `load` Events
