@@ -1,0 +1,113 @@
+We can use multiple routes to differentiate between specific requests. In an API, these are typically referred to as endpoints.
+A user of the API uses endpoints to access specific pieces of data. 
+Just like a normal Rails app, we can create full CRUD based controllers that only render JSON.
+
+```ruby
+Rails.application.routes.draw do
+  get '/birds' => 'birds#index'
+  get '/birds/:id' => 'birds#show' # new
+end
+```
+```ruby
+class BirdsController < ApplicationController
+  def index
+    birds = Bird.all
+    render json: birds
+  end
+
+  def show
+    bird = Bird.find_by(id: params[:id])
+    render json: bird
+  end
+end
+```
+
+<br>
+
+### [Removing Content When Rendering](https://github.com/AskBid/js-rails-as-api-custom-json-rendering-using-rails-online-web-sp-000#removing-content-when-rendering)
+
+An API that sends user information might contain details of a user internally that it does not want to ever share externally.
+```
+{
+  "id": 2,
+  "name": "Grackle",
+  "species": "Quiscalus Quiscula",
+  "created_at": "2019-05-09T21:51:41.543Z",
+  "updated_at": "2019-05-09T21:51:41.543Z"
+}
+```
+We probably don't need bits of data like `created_at` and `updated_at`. Rather than send this unnecessary info when rendering, we could just pick and choose what we want to send:
+
+```ruby
+def show
+  bird = Bird.find_by(id: params[:id])
+  render json: {id: bird.id, name: bird.name, species: bird.species } 
+end
+```
+
+`.slice()` simplifies it:
+```ruby
+def show
+  bird = Bird.find_by(id: params[:id])
+  render json: bird.slice(:id, :name, :species)
+end
+```
+
+both methods above results in:
+```
+{
+  "id": "3",
+  "name": "Common Starling",
+  "species": "Sturnus Vulgaris"
+}
+```
+
+#### what if we have collection of hashes?
+```ruby
+def index
+  birds = Bird.all
+  render json: birds
+end
+```
+**only:**
+```ruby
+def index
+  birds = Bird.all
+  render json: birds, only: [:id, :name, :species]
+end
+```
+**except:**
+```ruby
+def index
+  birds = Bird.all
+  render json: birds, except: [:created_at, :updated_at]
+end
+```
+
+<br>
+
+### Error Messages
+
+```ruby
+def show
+  bird = Bird.find_by(id: params[:id])
+  if bird
+    render json: { id: bird.id, name: bird.name, species: bird.species }
+  else
+    render json: { message: 'Bird not found' }
+  end
+end
+```
+Now, if we were to send a request to an invalid endpoint like http://localhost:3000/birds/hello_birds, rather than receiving a general HTTP error, we would still receive a response from the API:
+
+```
+{
+  "message": "Bird not found"
+}
+```
+
+<br>
+
+We can now take a single model or all the instances of that model and render it to JSON, extracting out any specific content we do or do not want to send!
+
+Whether you are building a professional API for a company or for your own personal site, having the ability to fine tune how your data look is a critical skill that we're only just beginning to scratch the surface on.
