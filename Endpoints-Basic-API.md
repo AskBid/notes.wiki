@@ -161,7 +161,7 @@ def show
   render json: sighting, include: [:bird, :location]
 end
 
-// also works fine when dealing with an action that renders an array
+ #also works fine when dealing with an action that renders an array
 def index
   sightings = Sighting.all
   render json: sightings, include: [:bird, :location]
