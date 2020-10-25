@@ -197,8 +197,8 @@ To get more control of the data shown also in the nested Objects:
 def show
   sighting = Sighting.find_by(id: params[:id])
   render json: sighting, include: {
-    bird: {:only => [:name, :species]},
-    location: {:only => [:latitude, :longitude]}
+    bird: {only: [:name, :species]},
+    location: {only: [:latitude, :longitude]}
   }, except: [:updated_at]
 end
 ```
