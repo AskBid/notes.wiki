@@ -202,6 +202,22 @@ def show
   }, except: [:updated_at]
 end
 ```
+```
+{
+  "id": 2,
+  "bird_id": 2,
+  "location_id": 2,
+  "created_at": "2019-05-14T11:20:37.228Z",
+  "bird": {
+    "name": "Grackle",
+    "species": "Quiscalus Quiscula"
+  },
+  "location": {
+    "latitude": 30.26715,
+    "longitude": -97.74306
+  }
+}
+```
 
 ***
 
