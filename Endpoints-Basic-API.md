@@ -108,6 +108,93 @@ Now, if we were to send a request to an invalid endpoint like http://localhost:3
 
 <br>
 
+### Using `include`
+
+In this lesson, we will look at how our Rails API will be able to convey relationships between multiple models in a single JSON object.
+```ruby
+def show
+  sighting = Sighting.find_by(id: params[:id])
+  render json: sighting
+end
+```
+visiting `http://localhost:3000/sightings/1`:
+```
+{
+  "id": 1,
+  "bird_id": 1,
+  "location_id": 2,
+  "created_at": "2019-05-14T11:20:37.225Z",
+  "updated_at": "2019-05-14T11:20:37.225Z"
+}
+```
+> NOTE: Notice that the object includes its own "id", as well as the related "bird_id" and "location_id". That is useful data. We could use these values to send additional requests using JavaScript to get bird and location data if needed.
+```ruby
+def show
+  sighting = Sighting.find_by(id: params[:id])
+  render json: { id: sighting.id, bird: sighting.bird, location: sighting.location }
+end
+```
+```ruby
+{
+  "id": 2,
+  "bird": {
+    "id": 2,
+    "name": "Grackle",
+    "species": "Quiscalus Quiscula",
+    "created_at": "2019-05-14T11:20:37.177Z",
+    "updated_at": "2019-05-14T11:20:37.177Z"
+  },
+  "location": {
+    "id": 2,
+    "latitude": 30.26715,
+    "longitude": -97.74306,
+    "created_at": "2019-05-14T11:20:37.196Z",
+    "updated_at": "2019-05-14T11:20:37.196Z"
+  }
+}
+```
+
+An alternative is to use the include option to indicate what models you want to nest:
+```ruby
+def show
+  sighting = Sighting.find_by(id: params[:id])
+  render json: sighting, include: [:bird, :location]
+end
+```
+```ruby
+{
+  "id": 2,
+  "bird_id": 2,
+  "location_id": 2,
+  "created_at": "2019-05-14T11:20:37.228Z",
+  "updated_at": "2019-05-14T11:20:37.228Z",
+  "bird": {
+    "id": 2,
+    "name": "Grackle",
+    "species": "Quiscalus Quiscula",
+    "created_at": "2019-05-14T11:20:37.177Z",
+    "updated_at": "2019-05-14T11:20:37.177Z"
+  },
+  "location": {
+    "id": 2,
+    "latitude": 30.26715,
+    "longitude": -97.74306,
+    "created_at": "2019-05-14T11:20:37.196Z",
+    "updated_at": "2019-05-14T11:20:37.196Z"
+  }
+}
+```
+
+Using include: also works fine when dealing with an action that renders an array, like when we use all in index actions:
+```ruby
+def index
+  sightings = Sighting.all
+  render json: sightings, include: [:bird, :location]
+end
+```
+
+<br>
+
 We can now take a single model or all the instances of that model and render it to JSON, extracting out any specific content we do or do not want to send!
 
 Whether you are building a professional API for a company or for your own personal site, having the ability to fine tune how your data look is a critical skill that we're only just beginning to scratch the surface on.
