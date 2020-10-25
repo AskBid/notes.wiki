@@ -1,3 +1,7 @@
+- [Using the `--api` flag](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API/_edit#using-the---api-flag)
+- [using `only` and `except`](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API/_edit#removing-content-when-rendering)
+- [Using `include`](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API/_edit#using-include)
+
 We can use multiple routes to differentiate between specific requests. In an API, these are typically referred to as endpoints.
 A user of the API uses endpoints to access specific pieces of data. 
 Just like a normal Rails app, we can create full CRUD based controllers that only render JSON.
@@ -218,6 +222,13 @@ end
   }
 }
 ```
+
+<br>
+
+### Using the `--api` flag
+For the purposes of building applications in `JavaScript` and frameworks like `React` we specifically need `Rails` to act as an `API` that responds with `JSON`.
+
+> When first building a Rails application, it is possible to flag that the application should be API-only.
 
 ***
 
