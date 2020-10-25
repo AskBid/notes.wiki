@@ -199,7 +199,7 @@ def show
   render json: sighting, include: {
     bird: {:only => [:name, :species]},
     location: {:only => [:latitude, :longitude]}
-  }, except: [:updated_at])
+  }, except: [:updated_at]
 end
 ```
 
