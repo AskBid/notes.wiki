@@ -160,6 +160,12 @@ def show
   sighting = Sighting.find_by(id: params[:id])
   render json: sighting, include: [:bird, :location]
 end
+
+// also works fine when dealing with an action that renders an array
+def index
+  sightings = Sighting.all
+  render json: sightings, include: [:bird, :location]
+end
 ```
 ```ruby
 {
@@ -185,13 +191,19 @@ end
 }
 ```
 
-Using include: also works fine when dealing with an action that renders an array, like when we use all in index actions:
+To get more control of the data shown also in the nested Objects:
+
 ```ruby
-def index
-  sightings = Sighting.all
-  render json: sightings, include: [:bird, :location]
+def show
+  sighting = Sighting.find_by(id: params[:id])
+  render json: sighting, include: {
+    bird: {:only => [:name, :species]},
+    location: {:only => [:latitude, :longitude]}
+  }, except: [:updated_at])
 end
 ```
+
+***
 
 <br>
 
