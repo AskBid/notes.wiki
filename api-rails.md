@@ -1,0 +1,1 @@
+We can build our own frontends with JavaScript. Rather than using the ERB views, Rails is flexible enough to give us something we can use with JavaScript and `fetch()` to build the front-end views
