@@ -1,8 +1,8 @@
 
-- [using `only` and `except`](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API/_edit#removing-content-when-rendering)
-- [Using `include`](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API/_edit#using-include)
-- [Using the `--api` flag](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API/_edit#using-the---api-flag)
-- [How to Disable CORS](https://github.com/learn-co-curriculum/js-rails-as-api-creating-a-rails-api-from-scratch#a-note-while-developing-apis---dealing-with-cors)
+- [using `only` and `except`](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API#removing-content-when-rendering)
+- [Using `include`](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API#using-include)
+- [Using the `--api` flag](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API#using-the---api-flag)
+- [How to Disable CORS](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API#how-to-disable-cors)
 
 ***
 
