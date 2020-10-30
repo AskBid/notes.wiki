@@ -1,6 +1,10 @@
-- [Using the `--api` flag](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API/_edit#using-the---api-flag)
+
 - [using `only` and `except`](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API/_edit#removing-content-when-rendering)
 - [Using `include`](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API/_edit#using-include)
+- [Using the `--api` flag](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API/_edit#using-the---api-flag)
+- [How to Disable CORS](https://github.com/learn-co-curriculum/js-rails-as-api-creating-a-rails-api-from-scratch#a-note-while-developing-apis---dealing-with-cors)
+
+***
 
 We can use multiple routes to differentiate between specific requests. In an API, these are typically referred to as endpoints.
 A user of the API uses endpoints to access specific pieces of data. 
@@ -25,6 +29,7 @@ class BirdsController < ApplicationController
   end
 end
 ```
+
 
 <br>
 
@@ -225,10 +230,51 @@ end
 
 <br>
 
-### Using the `--api` flag
+### [Using the `--api` flag](https://github.com/learn-co-curriculum/js-rails-as-api-creating-a-rails-api-from-scratch#using-the---api-flag)
 For the purposes of building applications in `JavaScript` and frameworks like `React` we specifically need `Rails` to act as an `API` that responds with `JSON`.
 
 > When first building a Rails application, it is possible to flag that the application should be API-only.
+```
+rails new bird-watcher-api --api
+```
+as example we could continue with:
+```
+rails g resource bird name species
+rails g resource location latitude longitude
+rails g resource sighting bird:references location:references
+```
+then
+```ruby
+def index
+  sightings = Sighting.all
+  render json: sightings, include: [:bird, :location]
+end
+```
+since we used `resource` we will need to clean up `config/routes.rb`
+
+<br>
+
+### [How to Disable CORS](https://github.com/learn-co-curriculum/js-rails-as-api-creating-a-rails-api-from-scratch#a-note-while-developing-apis---dealing-with-cors)
+```
+# Use Rack CORS for handling Cross-Origin Resource Sharing (CORS), making cross-origin AJAX possible
+# gem 'rack-cors'
+```
+To get rack-cors working, uncomment the gem and run bundle install. Then, add the following to `config/application.rb` inside `class Application < Rails::Application`:
+
+```js
+ config.middleware.insert_before 0, Rack::Cors do
+      allow do
+        origins '*'
+        resource '*',
+          :headers => :any,
+          :methods => [:get, :post, :delete, :put, :patch, :options, :head],
+          :max_age => 0
+      end
+    end
+```
+This shouldn't replace anything else inside `class Application < Rails::Application`, just be included in addition.
+
+This will allow you to test your APIs while developing them locally. 
 
 ***
 
