@@ -4,6 +4,7 @@
 - [Using the `--api` flag](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API#using-the---api-flag)
 - [How to Disable CORS](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API#how-to-disable-cors)
 - [Creating a Service Class](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API#creating-a-service-class)
+- [API from scratch EXAMPLE](https://github.com/AskBid/js-rails-as-api-pokemon-teams-project-online-web-sp-000#backend)
 
 ***
 
