@@ -407,7 +407,7 @@ To achieve that control and add relationships, we need two steps, first include 
 ```ruby
   class SightingSerializer
     include FastJsonapi::ObjectSerializer
-    attributes :created_at
+    attributes
     belongs_to :bird
     belongs_to :location
   end
