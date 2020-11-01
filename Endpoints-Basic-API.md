@@ -73,21 +73,21 @@ both methods above results in:
 }
 ```
 
-#### what if we have collection of hashes?
+what if we have collection of hashes?
 ```ruby
 def index
   birds = Bird.all
   render json: birds
 end
 ```
-**only:**
+#### `only:`
 ```ruby
 def index
   birds = Bird.all
   render json: birds, only: [:id, :name, :species]
 end
 ```
-**except:**
+#### `except:`
 ```ruby
 def index
   birds = Bird.all
