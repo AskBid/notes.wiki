@@ -1,3 +1,8 @@
+- [`fetch()` normal use](https://github.com/AskBid/notes/wiki/Communicating-w--Server#use-fetch)
+- [Post Request with `fetch()`](https://github.com/AskBid/notes/wiki/Communicating-w--Server#post-request-with-fetch)
+- [Using `catch()`](https://github.com/AskBid/notes/wiki/Communicating-w--Server#when-things-go-wrong-using-catch)
+- [Start a JSON Server](https://github.com/AskBid/notes/wiki/Communicating-w--Server#start-json-server)
+
 # Communicating with the Server
 **AJAX** is the shortened version of "Asynchronous JS And XML," and it's the general way we make requests to the server without reloading the web page, and then work with data we receive from the server. We give the user HTML and CSS first, then JavaScript, behind the scenes, fills in the rest of the action we want the page to offer. There are a few different ways to do this technically, and next we'll take a look at one of the most efficient ways: `fetch()`.
 
@@ -15,8 +20,7 @@ Using `fetch()`, we can include requests for data wherever we need to in our cod
 
 <br>
 
-#### [Use fetch()](https://github.com/learn-co-curriculum/fewpjs-use-fetch#introduction)
-[MDN](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/fetch#Parameters)
+#### [Use fetch()](https://github.com/learn-co-curriculum/fewpjs-use-fetch#introduction) - [MDN](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/fetch#Parameters)
 
 If you think about it, [`fetch()` is a little browser in your browser](https://github.com/AskBid/fewpjs-sending-data-with-fetch-online-web-sp-000#introduction). You tell `fetch()` to go to a URL by passing it an argument e.g. `fetch("https://flatironschool.com")` and it makes a network request. You chain calls to `fetch()` with `then()`. Each `then()` call takes a callback function as its argument, based on actions in the callback function, we can display the content, update it, or inject it into the DOM.
 
