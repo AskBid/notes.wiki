@@ -1,5 +1,5 @@
-- [`fetch()` normal use](https://github.com/AskBid/notes/wiki/Communicating-w--Server#use-fetch)
-- [Post Request with `fetch()`](https://github.com/AskBid/notes/wiki/Communicating-w--Server#post-request-with-fetch)
+- [`fetch()` GET normal use](https://github.com/AskBid/notes/wiki/Communicating-w--Server#use-fetch)
+- [POST Request with `fetch()`](https://github.com/AskBid/notes/wiki/Communicating-w--Server#post-request-with-fetch)
 - [Using `catch()`](https://github.com/AskBid/notes/wiki/Communicating-w--Server#when-things-go-wrong-using-catch)
 - [Start a JSON Server](https://github.com/AskBid/notes/wiki/Communicating-w--Server#start-json-server)
 
