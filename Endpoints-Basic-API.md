@@ -404,7 +404,7 @@ end
 However, here, we have no control over what attributes are included in the related objects, and so we get all the attributes of "bird" and "location".
 
 To achieve that control and add relationships, we need two steps, first include relationship into the serializer, then use an *options* parameter hash when initialising the serialiser in controller:
-```
+```ruby
   class SightingSerializer
     include FastJsonapi::ObjectSerializer
     attributes :created_at
