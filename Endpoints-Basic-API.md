@@ -3,6 +3,7 @@
 - [Using `include`](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API#using-include)
 - [Using the `--api` flag](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API#using-the---api-flag)
 - [How to Disable CORS](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API#how-to-disable-cors)
+- [Creating a Service Class](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API#creating-a-service-class)
 
 ***
 
@@ -275,6 +276,79 @@ To get rack-cors working, uncomment the gem and run bundle install. Then, add th
 This shouldn't replace anything else inside `class Application < Rails::Application`, just be included in addition.
 
 This will allow you to test your APIs while developing them locally. 
+
+<br>
+
+### [Creating a Service Class](https://github.com/AskBid/js-rails-as-api-extracting-a-service-class-online-web-sp-000#creating-a-service-class)
+controllers are really just meant to act as a relay between our models and our view, or well, our rendered JSON in this case. If we can extract the work of customizing our JSON data and put it somewhere else, we could keep our controller actions cleaner.
+
+In the `SightingsController`, we already have working render statements. Our goal is not to change these statements, just move the work off of the `controller`.
+
+To create a class we will be able to utilize in place of the current render statements, first, we'll create a new folder within `app` called services:
+
+```
+mkdir app/services
+touch app/services/sighting_serializer.rb
+```
+```ruby
+class SightingSerializer
+
+  def initialize(sighting_object)
+    @sighting = sighting_object
+  end
+
+  def to_serialized_json
+    options = {
+      include: {
+        bird: {
+          only: [:name, :species]
+        },
+        location: {
+          only: [:latitude, :longitude]
+        }
+      },
+      except: [:updated_at],
+    }
+    @sighting.to_json(options)
+  end
+
+end
+```
+> Needs to restart the Rails server.
+
+once we have that `SightingSerializer` we can replace this code:
+```ruby
+#class SightingsController < ApplicationController
+#  def index
+#    sightings = Sighting.all
+#    render json: sightings.to_json(:include => {
+#      :bird => {:only => [:name, :species]},
+#      :location => {:only => [:latitude, :longitude]}
+#    }, :except => [:updated_at])
+#  end
+#
+#  def show
+#    sighting = Sighting.find_by(id: params[:id])
+#    render json: sighting.to_json(:include => {
+#      :bird => {:only => [:name, :species]},
+#      :location => {:only => [:latitude, :longitude]}
+#    }, :except => [:updated_at])
+#  end
+#end
+## by this code:
+
+class SightingsController < ApplicationController
+  def index
+    sightings = Sighting.all
+    render json: SightingSerializer.new(sightings).to_serialized_json
+  end
+
+  def show
+    sighting = Sighting.find_by(id: params[:id])
+    render json: SightingSerializer.new(sighting).to_serialized_json
+  end
+end
+```
 
 ***
 
