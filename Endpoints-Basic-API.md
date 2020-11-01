@@ -350,7 +350,7 @@ class SightingsController < ApplicationController
 end
 ```
 
-#### Gem for Fast JSON API
+#### [Gem for Fast JSON API](https://github.com/AskBid/js-rails-as-api-using-fast-json-api-online-web-sp-000)
 
 To use a gem to standardise this process
 ```
