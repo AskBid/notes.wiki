@@ -59,6 +59,7 @@ fetch("string representing a URL to a data source")
 > the abov is actually very easy concepts made look more complicated than they are.
 
 <br>
+
 #### Fetch normal examples:
 
 ```javascript
