@@ -5,7 +5,7 @@
 - [`fetch()`, POST from `<form>`](https://github.com/AskBid/jsdom-toy-tale-online-web-sp-000/blob/solution/src/index.js) 
 - [Likes Example](https://github.com/AskBid/notes/wiki/Likes-Example)
 - [Pokemon: CRUD `fetch()` and Rails backend](https://github.com/learn-co-students/pokemon-teams-london-web-060418/blob/solution/pokemon-teams-frontend/src/index.js)
-target is given to an whole `div` with buttons inside, when buttons clicked `event.target` points at that button.
+(target is given to an whole `div` with buttons inside, when buttons clicked `event.target` points at that button.)
 
 <br>
 
