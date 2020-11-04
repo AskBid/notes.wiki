@@ -14,5 +14,6 @@
 > - [Hoisting](https://github.com/AskBid/notes/wiki/Hoisting)
 > - [Objects](https://github.com/AskBid/notes/wiki/Objects)
 > - [Iteration](https://github.com/AskBid/notes/wiki/Iteration)
+> - [Others]()
 - [APIs (Rails)](https://github.com/AskBid/notes/wiki/api-rails)
 > - [Endpoints Basic API](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API)
