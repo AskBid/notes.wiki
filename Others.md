@@ -23,3 +23,19 @@ console.log(medium, small, giant) // Great Pyrenees, Pug, Bull Mastiff
 const [, small, giant] = dogs
 console.log(small, giant) //  Pug, Bull Mastiff
 ```
+
+<br>
+
+### `rest` and `spread`
+
+```js
+function muppetLab(a, b, ...muppets) {
+  console.log(a, ' ', b); // Dr. Bunson Beaker
+
+  console.log(muppets); // ["Miss Piggy", "Kermit", "Animal"]
+  console.log(muppets[0]); // Miss Piggy
+  console.log(muppets.length); // 3
+}
+
+muppetLab("Dr. Bunson", "Beaker", "Miss Piggy", "Kermit", "Animal")
+```
