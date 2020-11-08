@@ -1,3 +1,5 @@
+- [`...` `rest` and `spread`](https://github.com/AskBid/notes/wiki/Others/_edit#rest-and-spread)
+
 ### Deconstructing
 
 > NOTE how for `Objects` we use `const {}` and for arrays `const []`
