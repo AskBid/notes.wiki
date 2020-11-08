@@ -1,4 +1,5 @@
-- [`...` `rest` and `spread`](https://github.com/AskBid/notes/wiki/Others/_edit#rest-and-spread)
+- [Deconstructing](https://github.com/AskBid/notes/wiki/Others/Others#deconstructing)
+- [`...` `rest` and `spread`](https://github.com/AskBid/notes/wiki/Others/Others#rest-and-spread)
 
 ### Deconstructing
 
