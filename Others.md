@@ -31,6 +31,7 @@ console.log(small, giant) //  Pug, Bull Mastiff
 
 ### `rest` and `spread`
 
+`rest`:
 ```js
 function muppetLab(a, b, ...muppets) {
   console.log(a, ' ', b); // Dr. Bunson Beaker
@@ -42,3 +43,14 @@ function muppetLab(a, b, ...muppets) {
 
 muppetLab("Dr. Bunson", "Beaker", "Miss Piggy", "Kermit", "Animal")
 ```
+
+`spread`:
+```js
+function add(a, b, c) {
+  return a + b + c ;
+}
+const arr = [1, 2, 3];
+
+add(...arr); // returns 6
+```
+It's all about context. If the three dots occur when you are calling the function, then it's the spread operator. If they happen when you're defining the function, it's the rest parameter.
