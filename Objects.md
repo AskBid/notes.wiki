@@ -180,6 +180,9 @@ sundayMenu.fries;
 <br>
 
 #### [Object.assign()](https://github.com/learn-co-curriculum/js-data-structures-objects-readme#objectassign)
+
+[performance gains from non-destructive updates](https://github.com/learn-co-curriculum/fewpjs_object_assign#explain-performance-gains-from-non-destructive-updates)
+
 ```js
 Object.assign(initialObject, additionalObject, additionalObject, ...);
 ```
