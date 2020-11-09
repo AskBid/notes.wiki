@@ -12,3 +12,4 @@
 #### General JS
 
 - [Destructive Non-Destructive](https://github.com/AskBid/notes/wiki/Objects#summary)
+- [Array of functions()](https://github.com/AskBid/notes/wiki/calling-arrays-of-functions)
