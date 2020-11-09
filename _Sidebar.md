@@ -8,7 +8,7 @@
 > - [Manipulating The DOM](https://github.com/AskBid/notes/wiki/Manipulating-The-DOM)
 > - [Events](https://github.com/AskBid/notes/wiki/Events)
 > - [Communicating w/ Server](https://github.com/AskBid/notes/wiki/Communicating-w--Server)
-- JS general
+- [JS general](https://github.com/AskBid/notes/wiki/JS)
 > - [Arrays](https://github.com/AskBid/notes/wiki/Arrays)
 > - [Scope](https://github.com/AskBid/notes/wiki/Scope)
 > - [Hoisting](https://github.com/AskBid/notes/wiki/Hoisting)
