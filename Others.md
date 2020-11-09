@@ -1,5 +1,6 @@
 - [Deconstructing](https://github.com/AskBid/notes/wiki/Others/Others#deconstructing)
 - [`...` `rest` and `spread`](https://github.com/AskBid/notes/wiki/Others/Others#rest-and-spread)
+- [Anonymous Functions](https://github.com/AskBid/notes/wiki/Others/Others#anonymous-functions)
 
 ### Deconstructing
 
@@ -54,3 +55,15 @@ const arr = [1, 2, 3];
 add(...arr); // returns 6
 ```
 It's all about context. If the three dots occur when you are calling the function, then it's the spread operator. If they happen when you're defining the function, it's the rest parameter.
+
+<br>
+
+### Anonymous Functions
+IIFE: Instantly-Invoked Function Expression
+```js
+(function(x){ return x + 3 })(2) //=> 5
+```
+```js
+let fn = function(x){ return x + 3 }(2)
+fn //=> 5
+```
