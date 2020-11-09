@@ -1,3 +1,19 @@
+##### Sumup
+
+JavaScript exhibits "Function-level" scope. This means that if a function is defined inside another function, the inner function has access to all the parameters (variables passed in) as well as any variables defined in the function. This moves backward recursively too. Each of the enclosing parents' scopes are made available via the scope chain.
+
+```js
+function outer(greeting, msg="It's a fine day to learn") { // 2
+  let innerFunction =  function(name, lang="Python") { // 3
+    return `${greeting}, ${name}! ${msg} ${lang}` // 4
+  }
+  return innerFunction("student", "JavaScript") // 5
+}
+
+outer("Hello") // 1
+//=> "Hello, student! It's a fine day to learn JavaScript"
+```
+
 #### Scope
 
 Scope is the concept of where something is available. 
