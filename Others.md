@@ -69,6 +69,23 @@ let fn = function(x){ return x + 3 }(2)
 fn //=> 5
 ```
 
+```js
+const Calculator = {
+  add: function(a,b) {
+    return a + b;
+  },
+  subtract: function(a,b) {
+    return a - b
+  },
+  multiply: function(a,b) {
+    return a * b
+  },
+  divide: function(a,b) {
+    return a / b;
+  }
+}
+```
+
 <br>
 
 ### Inner Functions
