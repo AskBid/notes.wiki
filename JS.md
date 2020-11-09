@@ -1,0 +1,3 @@
+### JavaScript loves functions.
+
+JavaScript makes this love clear from our first encounter with functions. It makes functions first-class data. Functions, that is to say, "frozen" work, can be passed around like "primitive" data (`Strings` or `Integers`, etc.). `JavaScript` passes around its functions, shoves them to `Arrays`, makes them accessible via a key in an `Object`, and more. Few other programming languages share this point of view.
