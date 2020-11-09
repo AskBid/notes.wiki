@@ -1,6 +1,7 @@
 - [Deconstructing](https://github.com/AskBid/notes/wiki/Others/Others#deconstructing)
 - [`...` `rest` and `spread`](https://github.com/AskBid/notes/wiki/Others/Others#rest-and-spread)
 - [Anonymous Functions](https://github.com/AskBid/notes/wiki/Others/Others#anonymous-functions)
+- [Closure](https://github.com/AskBid/notes/wiki/Others/Others#closure)
 
 ### Deconstructing
 
@@ -66,4 +67,51 @@ IIFE: Instantly-Invoked Function Expression
 ```js
 let fn = function(x){ return x + 3 }(2)
 fn //=> 5
+```
+
+<br>
+
+### Inner Functions
+```js
+function outer(greeting, msg="It's a fine day to learn") { // 2
+  let innerFunction =  function(name, lang="Python") { // 3
+    return `${greeting}, ${name}! ${msg} ${lang}` // 4
+  }
+  return innerFunction
+}
+
+outer("Hello")("student", "JavaScript") // 1, 5
+//=> "Hello, student! It's a fine day to learn JavaScript"
+```
+
+Keep in mind, it's not the case that we have to invoke functions like this:
+```js
+outer("Hello")("student", "JavaScript")
+```
+
+We could:
+```js
+let storedFunction = outer("Hello")
+// ... lots of other code
+storedFunction("student", "JavaScript")
+//=> "Hello, student! It's a fine day to learn JavaScript"
+```
+
+<br>
+
+### [Closure](https://github.com/AskBid/js-advanced-functions-basic-functions-review-lab-online-web-sp-000/tree/solution#define-the-term-closure)
+
+```js
+let [answer, theBase] = (
+  function(thingToAdd) {
+    let base = 3
+    return [
+      function() { return base + thingToAdd },
+      function() { return base }
+    ]
+  }
+)(2)
+answer() //=> 5
+console.log(`The base was ${theBase()}`)
+// OUTPUT: The base was 3
 ```
