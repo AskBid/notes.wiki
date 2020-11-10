@@ -8,5 +8,5 @@ When we pass a _function expression_ (an _anonymous function_) or the _pointer_ 
 When you learned to create functions, you learned that the way to _abstract_ the function is to pass in the stuff that varies as an _argument_ in the _call_ of the function.
 ### Arity
 The number of "how many arguments are expected" (in a function()) is called arity
-### Non-Enforcement ([link(https://github.com/AskBid/js-advanced-functions-generalized-map-and-reduce-lab-online-web-sp-000#identify-javascripts-non-enforcement-of-arity)])
-the correspondence to the number of parameters specified is not enforced in JS functions
+### Non-Enforcement
+the correspondence to the number of parameters specified is not enforced in JS functions. ([link](https://github.com/AskBid/js-advanced-functions-generalized-map-and-reduce-lab-online-web-sp-000#identify-javascripts-non-enforcement-of-arity))
