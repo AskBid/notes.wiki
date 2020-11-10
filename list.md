@@ -16,6 +16,13 @@ toyForm.addEventListener('submit', event => {
     postToy(event.target);
 }
 
+every //Did all elements satisfy the callback?
+map //Transform every element and create a new array
+reduce //Reduce every element into a new value
+some //Did any element satisfy the callback?
+cards.indexOf('jack of clubs', 2 ) // starting index for search //Find the first element that satisfies the callback's index
+[4, 6, 8, 10].find(isOdd) // isOdd is a selfmade `function isOdd(element, index, array) {return (element %2 === 1);}`
+
 fetch('http://localhost:3000/toys').then(resp => resp.json())               //GET
 fetch('http://localhost:3000/toys', configObj).then(resp => resp.json())    //POST, DELETE, etc.
 let configObj = { 
