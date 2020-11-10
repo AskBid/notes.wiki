@@ -114,6 +114,18 @@ storedFunction("student", "JavaScript")
 //=> "Hello, student! It's a fine day to learn JavaScript"
 ```
 
+```js
+let fn = function(multiplier) {
+    function(fare) { return fare * multiplier }
+}
+
+fn(3)(4) //=> 12
+
+let fn_custom = fn(3)
+
+fn_custom(4) //=> 12
+```
+
 <br>
 
 ### [Closure](https://github.com/AskBid/js-advanced-functions-basic-functions-review-lab-online-web-sp-000/tree/solution#define-the-term-closure)
