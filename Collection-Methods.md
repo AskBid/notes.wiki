@@ -1,5 +1,6 @@
-## [Collection Processing Methods](https://github.com/learn-co-curriculum/js-advanced-functions-collection-processing-methods)
+### [Collection Processing Methods](https://github.com/learn-co-curriculum/js-advanced-functions-collection-processing-methods)
 [MDN list](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)
+### [The Collection-Processing Methods Family Tree](https://github.com/learn-co-curriculum/js-advanced-functions-collection-processing-methods-family-tree)
 
 Process a collection by visiting each element and do "work" (`function()`) on it in order to return a new collection or an aggregate value.
 
