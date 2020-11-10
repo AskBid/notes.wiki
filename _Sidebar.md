@@ -15,6 +15,7 @@
 > - [Objects](https://github.com/AskBid/notes/wiki/Objects)
 > - [Iteration](https://github.com/AskBid/notes/wiki/Iteration)
 > - [Functions](https://github.com/AskBid/notes/wiki/Functions)
+> - [Collection Methods](https://github.com/AskBid/notes/wiki/Collection-Methods)
 > - [Others](https://github.com/AskBid/notes/wiki/Others)
 - [APIs (Rails)](https://github.com/AskBid/notes/wiki/api-rails)
 > - [Endpoints Basic API](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API)
