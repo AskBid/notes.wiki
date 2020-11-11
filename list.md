@@ -17,8 +17,8 @@ toyForm.addEventListener('submit', event => {
 }
 
 every //Did all elements satisfy the callback?
-map //Transform every element and create a new array
-reduce //Reduce every element into a new value
+.map(callback(element)) //Transform every element and create a new array
+.reduce(callback(aggregator, element), starting) //Reduce every element into a new value
 .filter
 some //Did any element satisfy the callback?
 cards.indexOf('jack of clubs', 2 ) // starting index for search //Find the first element that satisfies the callback's index
