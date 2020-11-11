@@ -19,3 +19,6 @@ Process a collection by visiting each element and do "work" (`function()`) on it
 
 ### Reduce (aggregator)
 > we start with an initial value that we'll call the "memo" or "aggregator." Then we do some "work" involving the element and the "aggregator" and that work updates the "aggregator".
+
+### `.forEach`
+> We want to avoid `forEach` because it is the least-expressive collection-processing method. It communicates the least to other programmers about what we're trying to do.
