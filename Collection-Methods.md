@@ -20,5 +20,21 @@ Process a collection by visiting each element and do "work" (`function()`) on it
 ### Reduce (aggregator)
 > we start with an initial value that we'll call the "memo" or "aggregator." Then we do some "work" involving the element and the "aggregator" and that work updates the "aggregator".
 
+careful because:
+```js
+[1, 2, 3].reduce( (total, element) => element + total, 0)
+//=> 6
+[1, 2, 3].reduce( (total, element) => element + total)
+//=> 6
+```
+but:
+```js
+[1, 2, 3].reduce( (total, element) => element * 2 + total, 0)
+//=> 12
+[1, 2, 3].reduce( (total, element) => element * 2 + total)
+//=> 11
+```
+because of [`map` and `reduce` inner workings](https://github.com/AskBid/js-advanced-functions-generalized-map-and-reduce-lab-online-web-sp-000/blob/solution/index.js)
+
 ### `.forEach`
 > We want to avoid `forEach` because it is the least-expressive collection-processing method. It communicates the least to other programmers about what we're trying to do.  ([link](https://github.com/learn-co-curriculum/js-advanced-functions-foreach-the-unexpressive-enumerable))
