@@ -34,4 +34,6 @@ let configObj = {
 
 json.forEach(element => { console.log('//do something//') })
 img.src = toy.image
+
+Object.assign({}, old_object, {key_to_modify: 'mod', new_key: 'new'}) //=> duplicate obj, no instance
 ```
