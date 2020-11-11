@@ -34,7 +34,7 @@ but:
 [1, 2, 3].reduce( (total, element) => element * 2 + total)
 //=> 11
 ```
-because of [`map` and `reduce` inner workings](https://github.com/AskBid/js-advanced-functions-generalized-map-and-reduce-lab-online-web-sp-000/blob/solution/index.js)
+because of [`map` and `reduce` inner workings](https://github.com/AskBid/js-advanced-functions-generalized-map-and-reduce-lab-online-web-sp-000/blob/solution/index.js) (if there is NOT starting value the first value is given as start but is not processed)
 
 ### `.forEach`
 > We want to avoid `forEach` because it is the least-expressive collection-processing method. It communicates the least to other programmers about what we're trying to do.  ([link](https://github.com/learn-co-curriculum/js-advanced-functions-foreach-the-unexpressive-enumerable))
