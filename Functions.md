@@ -1,20 +1,200 @@
 - [`this`, `call`, `aplly` and `bind`](https://github.com/AskBid/notes/wiki/Functions/Functions#this-call-aplly-and-bind)
+> - [`this`](https://github.com/AskBid/notes/wiki/Functions/Functions#this)
+> - [`use strict`](https://github.com/AskBid/notes/wiki/Functions/Functions#use-strict)
+> - [`call` and `apply`](https://github.com/AskBid/notes/wiki/Functions/Functions#call-and-apply)
+> - [`bind`](https://github.com/AskBid/notes/wiki/Functions/Functions#bind)
 - [`...` `rest` and `spread`](https://github.com/AskBid/notes/wiki/Functions/Functions#rest-and-spread)
 - [Anonymous Functions](https://github.com/AskBid/notes/wiki/Functions/Functions#anonymous-functions)
 - [Closure](https://github.com/AskBid/notes/wiki/Functions/Functions#closure)
 
-### `this`, `call`, `aplly` and `bind`
+> #### JavaScript loves functions.
+> JavaScript makes this love clear from our first encounter with functions. It makes functions first-class data. Functions, that 
+is to say, "frozen" work, can be passed around like "primitive" data (Strings or Integers, etc.). JavaScript passes around its functions, shoves them to Arrays, makes them accessible via a key in an Object, and more. Few other programming languages share this point of view.
 
+### [`this`, `call`, `aplly` and `bind`](https://github.com/learn-co-curriculum/js-advanced-functions-context-and-implicit-setting)
+
+When a function in JavaScript is called, it is provided an execution context.
 When JavaScript functions run, they have an associated JavaScript Object that goes along with them which they can access by the keyword `this` which is the Object that represents the function's execution context.
+
+The execution context is a JavaScript Object that is either implicitly or explicitly passed at the time of the function's call.
+
+The implicit way of passing a context with a function is something we have to memorize and accept as part of the nature of JavaScript.
+
+The tools for explicitly passing a context at function call-time are the methods call, apply, and bind.
 ```js
+// examples
 Calculator.sum.call(multilingualMessages, 1, 2)
 Calculator.sum.apply(multilingualMessages, [1, 2])
 sayHello.bind(greenFrog)("Hello") //=> "Mr. GreenFrog says *Hello* to you all."
 ```
 
-> #### JavaScript loves functions.
-> JavaScript makes this love clear from our first encounter with functions. It makes functions first-class data. Functions, that 
-is to say, "frozen" work, can be passed around like "primitive" data (Strings or Integers, etc.). JavaScript passes around its functions, shoves them to Arrays, makes them accessible via a key in an Object, and more. Few other programming languages share this point of view.
+- Execution context is set at function call-time, implicitly or explicitly.
+- In "bare" function calls, the context is automatically set to the global object unless prevented by "use strict".
+- In "non-bare" function calls, the context is automatically set to the "object to the left of the dot."
+- (For Object-Oriented JavaScript) Execution context defaults to the new thing being created in a class's constructor
+
+### _implicit_ context-setting
+
+#### `this`
+`this` returns the current execution context while the function is being run. Whether that context was passed explicitly or implicitly, `this` returns it.
+
+When a function is called, it gets an execution context passed in. That context will be whatever the function was 'called on' - the object to the left of the . where it's called.
+
+```js
+let byronPoodle = {
+  name: "Byron",
+  sonicAttack: "ear-rupturing atomic bark",
+  mostHatedThing: "noises in the apartment hallway",
+  warn: function() {
+    console.log(`${this.name} issues an ${this.sonicAttack} when he hears ${this.mostHatedThing}`)
+  }
+}
+byronPoodle.warn()
+// LOG: Byron issues an ear-rupturing atomic bark when he hears noises in the apartment hallway
+```
+
+```js
+let speak = function() { return `It ain't easy being ${this.name}`}
+let frog = { name: "Kermit" }
+let pig = { name: "Miss Piggy" }
+frog.speak = speak
+pig.speak = speak
+frog.speak === pig.speak //=> true
+frog.speak()  //=> "It ain't easy being Kermit"
+pig.speak()  //=> "It ain't easy being Miss Piggy"
+```
+The crucial realization is that the context used inside the function speak is defined by what's "left of the dot."
+
+<br>
+
+What happens if we invoke a function and it's not defined inside an Object:
+
+```js
+let contextReturner = function() {
+  return this
+}
+
+contextReturner() //=> window
+contextReturner() === window //=> true
+```
+When no object is to the left of the function, JavaScript invisibly adds the global object. 
+
+In browser-based JavaScript environment (or "JavaScript runtime"), the global object is called window. In NodeJS, it's called global.
+
+<br>
+
+#### `use strict`
+
+in JavaScript, if the engine sees the String "use strict" inside a function, it will stop passing the implicit execution context of the global object. If JavaScript sees "use strict" at the top of a JavaScript code file, it will apply this rule (and other strict behaviours) to all functions.
+
+```js
+function looseyGoosey() {
+  return this
+}
+
+function noInferringAllowed() {
+  "use strict"
+  return this
+}
+
+looseyGoosey() === window; //=> true
+noInferringAllowed() === undefined //=> true
+```
+
+#### `this` in OO JS
+
+```js
+class Poodle{
+  constructor(name, pronoun){
+    this.name = name;
+    this.pronoun = pronoun
+    this.sonicAttack = "ear-rupturing atomic bark"
+    this.mostHatedThing = "noises in the apartment hallway"
+  }
+
+  warn() {
+    console.log(`${this.name} issues an ${this.sonicAttack} when ${this.pronoun} hears ${this.mostHatedThing}`)
+  }
+}
+let b = new Poodle("Byron", "he")
+b.warn() //=> Byron issues an ear-rupturing atomic bark when he hears noises in the apartment hallway
+```
+### _explicit_ context-setting
+
+In the previous lesson, we learned that when we invoke functions JavaScript will make a context available inside the function. That context will be set to "whatever's to the left of the dot" or, when there's nothing to the left of the dot, the global object.
+
+JavaScript provides other means for specifying what we want the context to be. These are the explicit methods of setting execution context: `call`, `apply`, and `bind`.
+
+#### `call` and `apply`
+
+```js
+let asgardianBrothers = [
+  {
+    firstName: "Thor",
+    familyName: "Odinsson"
+  },
+  {
+    firstName: "Loki",
+    familyName: "Laufeysson-Odinsson"
+  }
+]
+
+function intro(person, line) {
+  return `${person.firstName} ${person.familyName} says: ${line}`
+}
+
+function introWithContext(line){
+  return `${this.firstName} ${this.familyName} says: ${line}`
+}
+
+let phrase = "I like this brown drink very much, bring me another!"
+intro(asgardianBrothers[0], phrase) //=> Thor Odinsson says: I like this brown drink very much, bring me another!
+intro(asgardianBrothers[0], phrase) === introWithContext.call(asgardianBrothers[0], phrase) //=> true
+intro(asgardianBrothers[0], phrase) === introWithContext.apply(asgardianBrothers[0], [phrase]) //=> true
+
+let complaint = "I was falling for thirty minutes!"
+intro(asgardianBrothers[1], complaint) === introWithContext.call(asgardianBrothers[1], complaint) //=> true
+intro(asgardianBrothers[1], complaint) === introWithContext.apply(asgardianBrothers[1], [complaint]) //=> true
+```
+
+Both `call` and `apply` take a `thisArg` argument as their first argument (see their documentation for further clarification): that argument becomes the this inside the function. 
+In the case of `call`, anything after the `thisArg` gets passed to the function like arguments inside of a (). 
+In the case of `apply`, the contents in the Array get destructured and passed to the function like arguments inside of a ().
+
+this is useful in case we have multiple functions using the same argument:
+```js
+function createTimeInEvent(employee, dateStamp){ /* */ }
+function createTimeOutEvent(employee, dateStamp){ /* */ }
+function hoursWorkedOnDate(employee, soughtDate){ /* */ }
+```
+that argument can become the context (`this`)
+
+#### `bind`
+
+The bind method returns a function that needs to be called, but wherever the function that bind was called on had a this reference, the this is "hard set" to what was passed into bind.
+
+```js
+let asgardianBrothers = [
+  {
+    firstName: "Thor",
+    familyName: "Odinsson"
+  },
+  {
+    firstName: "Loki",
+    familyName: "Laufeysson-Odinsson"
+  }
+]
+function introWithContext(line){
+  return `${this.firstName} ${this.familyName} says: ${line}`
+}
+
+let thorIntro = introWithContext.bind(asgardianBrothers[0])
+thorIntro("Hi, Jane") //=> Thor Odinsson says: Hi, Jane
+thorIntro("I love snakes") //=> Thor Odinsson says: I love snakes
+```
+Execution context can be locked in a function by invoking bind on it and passing it a thisArg. The bind function makes a copy of the functionality of its function but with all the this stuff locked in place and returns that function. That new function can have arguments passed to it during its call with () as usual.
+
+<br>
 
 ### `rest` and `spread`
 
