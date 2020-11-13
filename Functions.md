@@ -1,6 +1,16 @@
-- [`...` `rest` and `spread`](https://github.com/AskBid/notes/wiki/Others/Others#rest-and-spread)
-- [Anonymous Functions](https://github.com/AskBid/notes/wiki/Others/Others#anonymous-functions)
-- [Closure](https://github.com/AskBid/notes/wiki/Others/Others#closure)
+- [`this`, `call`, `aplly` and `bind`](https://github.com/AskBid/notes/wiki/Others/Functions#this-call-aplly-and-bind)
+- [`...` `rest` and `spread`](https://github.com/AskBid/notes/wiki/Others/Functions#rest-and-spread)
+- [Anonymous Functions](https://github.com/AskBid/notes/wiki/Others/Functions#anonymous-functions)
+- [Closure](https://github.com/AskBid/notes/wiki/Others/Functions#closure)
+
+### `this`, `call`, `aplly` and `bind`
+
+When JavaScript functions run, they have an associated JavaScript Object that goes along with them which they can access by the keyword `this` which is the Object that represents the function's execution context.
+```js
+Calculator.sum.call(multilingualMessages, 1, 2)
+Calculator.sum.apply(multilingualMessages, [1, 2])
+sayHello.bind(greenFrog)("Hello") //=> "Mr. GreenFrog says *Hello* to you all."
+```
 
 > #### JavaScript loves functions.
 > JavaScript makes this love clear from our first encounter with functions. It makes functions first-class data. Functions, that 
