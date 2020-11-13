@@ -1,7 +1,7 @@
-- [`this`, `call`, `aplly` and `bind`](https://github.com/AskBid/notes/wiki/Others/Functions#this-call-aplly-and-bind)
-- [`...` `rest` and `spread`](https://github.com/AskBid/notes/wiki/Others/Functions#rest-and-spread)
-- [Anonymous Functions](https://github.com/AskBid/notes/wiki/Others/Functions#anonymous-functions)
-- [Closure](https://github.com/AskBid/notes/wiki/Others/Functions#closure)
+- [`this`, `call`, `aplly` and `bind`](https://github.com/AskBid/notes/wiki/Functions/Functions#this-call-aplly-and-bind)
+- [`...` `rest` and `spread`](https://github.com/AskBid/notes/wiki/Functions/Functions#rest-and-spread)
+- [Anonymous Functions](https://github.com/AskBid/notes/wiki/Functions/Functions#anonymous-functions)
+- [Closure](https://github.com/AskBid/notes/wiki/Functions/Functions#closure)
 
 ### `this`, `call`, `aplly` and `bind`
 
