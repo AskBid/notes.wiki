@@ -15,3 +15,4 @@
 - [Array of functions()](https://github.com/AskBid/notes/wiki/calling-arrays-of-functions)
 - [Using Functions as First Class](https://github.com/AskBid/js-advanced-functions-first-class-functions-lab-online-web-sp-000/blob/solution/index.js)
 - [`map` and `reduce` inner workings](https://github.com/AskBid/js-advanced-functions-generalized-map-and-reduce-lab-online-web-sp-000/blob/solution/index.js)
+- [`map`, `reduce`, `find` on a Record-Oriented Programming example](https://github.com/AskBid/js-advanced-functions-introduction-to-context-lab-online-web-sp-000/blob/solution/index.js)
