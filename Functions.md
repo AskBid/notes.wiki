@@ -1,11 +1,11 @@
-- [`this`, `call`, `aplly` and `bind`](https://github.com/AskBid/notes/wiki/Functions/Functions#this-call-aplly-and-bind)
-> - [`this`](https://github.com/AskBid/notes/wiki/Functions/Functions#this)
-> - [`use strict`](https://github.com/AskBid/notes/wiki/Functions/Functions#use-strict)
-> - [`call` and `apply`](https://github.com/AskBid/notes/wiki/Functions/Functions#call-and-apply)
-> - [`bind`](https://github.com/AskBid/notes/wiki/Functions/Functions#bind)
-- [`...` `rest` and `spread`](https://github.com/AskBid/notes/wiki/Functions/Functions#rest-and-spread)
-- [Anonymous Functions](https://github.com/AskBid/notes/wiki/Functions/Functions#anonymous-functions)
-- [Closure](https://github.com/AskBid/notes/wiki/Functions/Functions#closure)
+- [`this`, `call`, `aplly` and `bind`](https://github.com/AskBid/notes/wiki/Functions#this-call-aplly-and-bind)
+> - [`this`](https://github.com/AskBid/notes/wiki/Functions#this)
+> - [`use strict`](https://github.com/AskBid/notes/wiki/Functions#use-strict)
+> - [`call` and `apply`](https://github.com/AskBid/notes/wiki/Functions#call-and-apply)
+> - [`bind`](https://github.com/AskBid/notes/wiki/Functions#bind)
+- [`...` `rest` and `spread`](https://github.com/AskBid/notes/wiki/Functions#rest-and-spread)
+- [Anonymous Functions](https://github.com/AskBid/notes/wiki/Functions#anonymous-functions)
+- [Closure](https://github.com/AskBid/notes/wiki/Functions#closure)
 
 > #### JavaScript loves functions.
 > JavaScript makes this love clear from our first encounter with functions. It makes functions first-class data. Functions, that 
