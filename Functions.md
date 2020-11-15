@@ -3,6 +3,7 @@
 > - [`use strict`](https://github.com/AskBid/notes/wiki/Functions#use-strict)
 > - [`call` and `apply`](https://github.com/AskBid/notes/wiki/Functions#call-and-apply)
 > - [`bind`](https://github.com/AskBid/notes/wiki/Functions#bind)
+> - [The Lost Context Bug](https://github.com/AskBid/notes/wiki/Functions#the-lost-context-bug)
 - [`...` `rest` and `spread`](https://github.com/AskBid/notes/wiki/Functions#rest-and-spread)
 - [Anonymous Functions](https://github.com/AskBid/notes/wiki/Functions#anonymous-functions)
 - [Closure](https://github.com/AskBid/notes/wiki/Functions#closure)
@@ -193,6 +194,101 @@ thorIntro("Hi, Jane") //=> Thor Odinsson says: Hi, Jane
 thorIntro("I love snakes") //=> Thor Odinsson says: I love snakes
 ```
 Execution context can be locked in a function by invoking bind on it and passing it a thisArg. The bind function makes a copy of the functionality of its function but with all the this stuff locked in place and returns that function. That new function can have arguments passed to it during its call with () as usual.
+
+<br>
+
+#### [The Lost Context Bug](https://github.com/learn-co-curriculum/js-advanced-functions-the-lost-context-bug)
+
+```js
+let configuration = {
+    frontContent: "Happy Birthday, Odin One-Eye!",
+    insideContent: "From Asgard to Nifelheim, you're the best all-father ever.\n\nLove,",
+    closing: {
+        "Thor": "Admiration, respect, and love",
+        "Loki": "Your son"
+    },
+    signatories: [
+        "Thor",
+        "Loki"
+    ]
+}
+
+let printCard = function() {
+    console.log(this.frontContent)
+    console.log(this.insideContent)
+
+    this.signatories.forEach(function(signatory){
+        let message = `${this.closing[signatory]}, ${signatory}`
+        console.log(message)
+    })
+}
+
+printCard.call(configuration)
+
+///=> execution:
+
+Happy Birthday, Odin One-Eye!
+From Asgard to Nifelheim, you're the best all-father ever.
+
+Love,
+/Users/heimdall/git_checkouts/fi/jscontext/unnamed/card.js:20
+        let message = `${this.closing[signatory]}, ${signatory}`
+                                     ^
+
+TypeError: Cannot read property 'Thor' of undefined
+    at /Users/heimdall/git_checkouts/fi/jscontext/unnamed/card.js:20:38
+    at Array.forEach (<anonymous>)
+    ....
+```
+Function expressions and declarations inside of other functions do not automatically use the same context as the outer function.
+Remember the rules of function invocation. A function defaults to getting the global scope as execution context when it is called without "anything to the left of a dot.
+in the `forEach` function `this` becomes the Global Context [object window] and not the Object pass from `.call()`.
+
+How to fix the problem:
+```js
+// not working bit:
+this.signatories.forEach(function(signatory){
+   let message = `${this.closing[signatory]}, ${signatory}`
+   console.log(message)
+})
+
+// can be fixed with a second argument (works with map, reduce and so forth..):
+this.signatories.forEach(function(signatory){
+   let message = `${this.closing[signatory]}, ${signatory}`
+   console.log(message)
+}, this)
+
+// can be fixed by using the .bind method
+let contextBoundForEachExpr = function(signatory){
+    let message = `${this.closing[signatory]}, ${signatory}`
+    console.log(message)
+}.bind(this)
+
+this.signatories.forEach(contextBoundForEachExpr)
+
+// leverage function-level scope and closures
+let outerContext = this
+
+this.signatories.forEach(function(signatory){
+    let message = `${outerContext.closing[signatory]}, ${signatory}`
+    console.log(message)
+})
+
+// use an arrow function
+let printCard = function() {
+    console.log(this.frontContent)
+    console.log(this.insideContent)
+    // Wow! Elegant! And notice the arrow function's `this` is the same
+    // this that printCard has by virtue of configuration being passed
+    // in as a thisArg
+    this.signatories.forEach(s => console.log(`${this.closing[s]}, ${s}`)
+    )
+}
+
+```
+
+> arrow function is automatically bound to its parent's context and does not create a context of its own. Many programmers think arrow functions are much more predictable since they do not create their own this during execution and instead "absorb" the context of their enclosing environment.
+> Since the whole point of an arrow function is to not have its own execution context, we should not use call, bind, or apply when executing them. Most of the time, you'll see them used like anonymous functions passed as first-class data into another function
 
 <br>
 
