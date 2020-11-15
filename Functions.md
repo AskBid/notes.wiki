@@ -4,7 +4,7 @@
 > - [`call` and `apply`](https://github.com/AskBid/notes/wiki/Functions#call-and-apply)
 > - [`bind`](https://github.com/AskBid/notes/wiki/Functions#bind)
 > - [The Lost Context Bug](https://github.com/AskBid/notes/wiki/Functions#the-lost-context-bug)
-> - [Arrow Function](https://github.com/AskBid/notes/wiki/Functions#arrow-function)
+> - [Declaration, Expression, Arrow Function](https://github.com/AskBid/notes/wiki/Functions#declaration-expression-arrow-function)
 - [`...` `rest` and `spread`](https://github.com/AskBid/notes/wiki/Functions#rest-and-spread)
 - [Anonymous Functions](https://github.com/AskBid/notes/wiki/Functions#anonymous-functions)
 - [Closure](https://github.com/AskBid/notes/wiki/Functions#closure)
@@ -291,15 +291,53 @@ let printCard = function() {
 > arrow function is automatically bound to its parent's context and does not create a context of its own. Many programmers think arrow functions are much more predictable since they do not create their own this during execution and instead "absorb" the context of their enclosing environment.
 > Since the whole point of an arrow function is to not have its own execution context, we should not use call, bind, or apply when executing them. Most of the time, you'll see them used like anonymous functions passed as first-class data into another function
 
-#### Arrow Function
+#### Declaration, Expression, Arrow Function
+
+_function declaration_
+```js
+function foo() {
+  return 'bar';
+}
+```
+_function expression
+```js
+let foo = function() {
+  return 'bar';
+}
+```
+
+```js
+(function() { console.log("I print straight away!") })()
+```
+
+Around 2015, developers got tired of typing f-u-n-c-t-i-o-n over and over. They lobbied the ECMAScript body for a way to write functions in a very short way. Here is the result, the "Arrow Function."
+Using arrow functions often appears when using JavaScript's iterator methods. 
 
 The arrow function expression is a very important piece of syntax. While it lets us type less, its most important feature is that it carries its parent's context as its own.
 
-Because arrow functions are so often used to take a value, do a single operation with it, and return the result, they have two shortcuts:
+shortcuts:
 
-If you pass only one argument, you don't have to wrap the single parameter in ()
-If there is only one expression, you don't need to wrap it in {} and the result of that expression is automatically returned.
-Anti-Shortcut: If you DO use {}, you must explicitly return the return value
+- If you pass only one argument, you don't have to wrap the single parameter in ()
+- If there is only one expression, you don't need to wrap it in {} and the result of that expression is automatically returned.
+- Anti-Shortcut: If you DO use {}, you must explicitly return the return value
+
+```js
+
+let add = (parameter1, parameter2) => parameter1 + parameter2
+add(2,3) //=> 5
+
+let twoAdder = x => x + 2;
+// is the same as
+let twoAdder = (x) => x + 2;
+
+let sum = (parameter1, parameter2) => {
+  console.log(`Adding ${parameter1}`);
+  console.log(`Adding ${parameter2}`);
+  return parameter1 + parameter2;
+}
+sum(1,2) //=> 3
+
+```
 
 <br>
 
