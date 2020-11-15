@@ -8,6 +8,7 @@
 - [`...` `rest` and `spread`](https://github.com/AskBid/notes/wiki/Functions#rest-and-spread)
 - [Anonymous Functions](https://github.com/AskBid/notes/wiki/Functions#anonymous-functions)
 - [Closure](https://github.com/AskBid/notes/wiki/Functions#closure)
+- [Modules]()
 
 > #### JavaScript loves functions.
 > JavaScript makes this love clear from our first encounter with functions. It makes functions first-class data. Functions, that 
@@ -478,4 +479,58 @@ let [answer, theBase] = (
 answer() //=> 5
 console.log(`The base was ${theBase()}`)
 // OUTPUT: The base was 3
+```
+
+<br>
+
+### [Module Pattern](https://addyosmani.com/resources/essentialjsdesignpatterns/book/#modulepatternjavascript)
+
+```js
+const fi = (function() {
+  return {
+    libraryMethod: function() {
+      return 'Start by reading this'
+    },
+
+    each: function(collection, iteratee) {
+      const newCollection = (collection instanceof Array) ? collection.slice() : Object.values(collection)
+
+      for (let idx = 0; idx < newCollection.length; idx++)
+        iteratee(newCollection[idx])
+
+      return collection
+    },
+
+    map: function(collection, iteratee) {
+      if (!(collection instanceof Array))
+        collection = Object.values(collection)
+
+      const newArr = []
+
+      for (let idx = 0; idx < collection.length; idx++)
+        newArr.push(iteratee(collection[idx]))
+
+      return newArr
+    },
+
+    reduce: function(c = [], callback = () => {}, acc) {
+      let collection = c.slice(0)
+
+      if (!acc) {
+        acc = collection[0]
+        collection = collection.slice(1)
+      }
+
+      let len = collection.length;
+
+      for (let i = 0; i < len; i++) {
+        acc = callback(acc, collection[i], collection)
+      }
+      return acc;
+    }
+  }
+})()
+
+fi.map(testArr, callback)
+fi.reduce(testArr, callback, 10)
 ```
