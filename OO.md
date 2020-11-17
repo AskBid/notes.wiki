@@ -1,8 +1,6 @@
 - [intro](https://github.com/AskBid/notes/wiki/OO#object-orientation)
 - [Static Methods](https://github.com/AskBid/notes/wiki/OO#static-methods)
-- Getter and Setters
-> - [`get`](https://github.com/AskBid/notes/wiki/OO#get)
-> - [`set`](https://github.com/AskBid/notes/wiki/OO#set)
+- Getter and Setters [`get`](https://github.com/AskBid/notes/wiki/OO#get) [`set`](https://github.com/AskBid/notes/wiki/OO#set)
 - [Private Properties](https://github.com/AskBid/notes/wiki/OO#private-properties)
 - [Private Properties with `get` and `set`](https://github.com/AskBid/notes/wiki/OO#private-properties-with-get-and-set)
 - [Design: when to use `get` and `set`](https://github.com/AskBid/notes/wiki/OO#when-to-use-methods-over-get-and-set)
@@ -273,6 +271,49 @@ Using this design, all remaining methods can be considered private. They don't d
 
 Using a setter, you can call a function each time the value of a _pseudo-property_ is changed, making sure all data on a `class` instance is consistent. Using a getter, you can return a computed value as though it is a property!
 
+
+<br>
+
+### `extends`
+
+extends is used in class declarations to create a class which is a child of another class.
+
+```js
+class Pet {
+  constructor(name, sound) {
+    this.name = name;
+    this.sound = sound;
+  }
+
+  speak() {
+    return `${this.name} says ${this.sound}!`
+  }
+}
+
+class Dog extends Pet {
+  // inherits constructor from Pet
+}
+
+class Cat extends Pet {
+  // inherits constructor from Pet
+}
+
+class Bird extends Pet  {
+  // inherits constructor from Pet
+  fly() {
+    return `${this.name} flies away!`
+  }
+}
+
+let dog = new Dog("Shadow", "woof");
+let cat = new Cat("Missy", "meow");
+let bird = new Bird("Tiki", "squawk");
+
+dog.speak(); // Shadow says woof!
+cat.speak(); // Missy says meow!
+bird.speak(); // Tiki says squawk!
+bird.fly(); // Tiki flies away!
+```
 
 
 
