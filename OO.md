@@ -39,6 +39,12 @@ square.area(); // => 25
 
 > In class methods, this acts similar to Ruby's self keyword. this can be used to refer to properties of an instance, like name and age, or methods of an instance (this.sayName()).
 
+You can also access the properties of an instance with:
+```js
+square['area']
+// => 25
+```
+
 <br>
 
 ### Static Methods
