@@ -1,6 +1,6 @@
 - [intro](https://github.com/AskBid/notes/wiki/OO#object-orientation)
 - [Static Methods](https://github.com/AskBid/notes/wiki/OO#static-methods)
-- Getter and Setters [`get`](https://github.com/AskBid/notes/wiki/OO#get) [`set`](https://github.com/AskBid/notes/wiki/OO#set)
+- [`get`](https://github.com/AskBid/notes/wiki/OO#get) [`set`](https://github.com/AskBid/notes/wiki/OO#set) Getter and Setters 
 - [Private Properties](https://github.com/AskBid/notes/wiki/OO#private-properties)
 - [Private Properties with `get` and `set`](https://github.com/AskBid/notes/wiki/OO#private-properties-with-get-and-set)
 - [Design: when to use `get` and `set`](https://github.com/AskBid/notes/wiki/OO#when-to-use-methods-over-get-and-set)
