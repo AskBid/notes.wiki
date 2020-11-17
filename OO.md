@@ -1,3 +1,13 @@
+- [intro](https://github.com/AskBid/notes/wiki/OO#object-orientation)
+- [Static Methods](https://github.com/AskBid/notes/wiki/OO#static-methods)
+- Getter and Setters
+> - [`get`](https://github.com/AskBid/notes/wiki/OO#get)
+> - [`set`](https://github.com/AskBid/notes/wiki/OO#set)
+- [Private Properties](https://github.com/AskBid/notes/wiki/OO#private-properties)
+- [Private Properties with `get` and `set`](https://github.com/AskBid/notes/wiki/OO#private-properties-with-get-and-set)
+- [Design: when to use `get` and `set`](https://github.com/AskBid/notes/wiki/OO#when-to-use-methods-over-get-and-set)
+
+
 ### [Object Orientation](https://github.com/learn-co-curriculum/fewpjs-object-orientation-in-javascript)
 
 An alternative way to structure our code, Object Orientation. By understanding and using OO, we can design our code to be easier to read, understand and change.
