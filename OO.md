@@ -41,8 +41,9 @@ square.area(); // => 25
 
 You can also access the properties of an instance with:
 ```js
-square[`area`]
-// => 25
+square[`sideLenght`]
+// => 5
+square[`sideLenght`] = 13
 ```
 So to use variables to call properties.
 
