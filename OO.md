@@ -43,7 +43,8 @@ square.area(); // => 25
 
 ### Static Methods
 
-Static methods are class level methods - they are not callable on instances of a class, only the class itself. These are often used in 'utility' `class` that encapsulate a set of methods but don't need to be made into instances. For example, we could write a CommonMath class that stores a series of math related methods:
+Static methods are class level methods - they are not callable on instances of a class, only the class itself. These are often used in 'utility' `class` that encapsulate a set of methods but don't need to be made into instances. For example, we could write a CommonMath class that stores a series of math related methods.
+For static methods, `this` references the class. This means that you can call a static method from within another static method of the same class using `this`.
 
 ```js
 class CommonMath {
@@ -53,6 +54,10 @@ class CommonMath {
 
   static findHypotenuse(a, b) {
     return Math.sqrt(a * a + b * b);
+  }
+
+  static doubleTriple(number) {
+    return this.triple(number) * 2
   }
 }
 
