@@ -258,6 +258,8 @@ We can use `get` and `set` whenever we are handling input or output of a `class`
 
 Using this design, all remaining methods can be considered private. They don't deal with input and output; they are only used internally as helper methods.
 
+Using a setter, you can call a function each time the value of a _pseudo-property_ is changed, making sure all data on a `class` instance is consistent. Using a getter, you can return a computed value as though it is a property!
+
 
 
 
