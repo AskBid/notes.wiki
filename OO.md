@@ -44,6 +44,7 @@ You can also access the properties of an instance with:
 square['area']
 // => 25
 ```
+So to use variables to call properties.
 
 <br>
 
