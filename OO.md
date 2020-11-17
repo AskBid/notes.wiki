@@ -19,13 +19,13 @@ _Object Orientation_ grants us the ability to write code that structurally estab
 - Improves Understanding by Adding Meaning
 
 > The class keyword is just syntactic sugar, or a nice abstraction, over JavaScript's existing prototypal object structure.
-
+no `function` keyword is used for instance methods.
 ```js
 class Square {
   constructor(sideLength) {
     this.sideLength = sideLength;
   }
-
+  // notice how the instance method doesn't have the `function` keyword
   area() {
     return this.sideLength * this.sideLength;
   }
