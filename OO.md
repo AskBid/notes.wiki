@@ -6,6 +6,7 @@
 - [Design: when to use `get` and `set`](https://github.com/AskBid/notes/wiki/OO#when-to-use-methods-over-get-and-set)
 - [`extends`](https://github.com/AskBid/notes/wiki/OO#extends)
 - [`super`](https://github.com/AskBid/notes/wiki/OO#super)
+- [Liskov's substitution principle](https://github.com/AskBid/notes/wiki/OO#liskovs-substitution-principle)
 
 ### [Object Orientation](https://github.com/learn-co-curriculum/fewpjs-object-orientation-in-javascript)
 
