@@ -442,3 +442,27 @@ In `Dog`, we are able to use `super.definition()` to access that _static method_
 
 So `super` is mainly used to expand in a _child class_ the definitions of a _parent class_.
 JavaScript provide `super` for directly working with a _parent class_ _constructor_ and _inherited methods_.
+
+<br>
+
+### [Liskov's substitution principle](https://github.com/learn-co-curriculum/fewpjs-oo-liskovs-substitution-principle)
+
+Liskov's substitution principle: Objects in a program should be replaceable with instances of their subtypes without altering the correctness of that program.
+In terms to JavaScript inheritance, *an instance of a parent class should be replaceable with an instance of a child class*.
+
+_Properties_ and _methods_ that exist on the _parent_ will never be modified in any _child_. _Child classes_ can _expand_ upon what they _inherited_, adding _methods_ or extra _properties_, do not modify what they inherited.
+
+If you need to modify a child's inherited properties or methods, why are we inheriting them in the first place?
+
+*The benefit* of following this principle is that no matter how complicated inheritance gets, you can always assume that whatever a parent class has, a child class will have too. *Looking at a parent class should give us some insight into the functionality of any children, grandchildren, great grandchildren, etc...*
+
+A child class may include more properties or use the data differently. If you do find that a child class needs to overwrite a method or property it inherited from its parent, consider other options - perhaps don't inherit at all.
+
+In general, when dealing with inheritance, *the fewer levels of inheritance, the better.* If you've got great grandparent, grandparent, parent and child classes, it can be difficult to figure out which class contributes what to a child. It also makes our code more difficult to change. You may not be able to modify code on a grandparent class without fundamentally changing how a parent or child class functions. Too much inheritance can make our code inflexible.
+
+
+<br>
+
+#### References:
+
+[SOLID](https://en.wikipedia.org/wiki/SOLID)
