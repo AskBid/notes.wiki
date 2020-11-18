@@ -318,7 +318,7 @@ bird.fly(); // Tiki flies away!
 
 <br>
 
-### `super`
+### [`super`](https://github.com/learn-co-curriculum/fewpjs-oo-class-extension-and-inheritance-super)
 
 `super` allows a child class to access a parent's constructor from within a child's constructor. It also allows a _child class_ to access _methods_ and _properties_ from a _parent class_, but as most of these are already inherited, this is only useful when modifying _static methods_ from the _parent class_.
 ```js
