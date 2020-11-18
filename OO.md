@@ -4,7 +4,8 @@
 - [Private Properties](https://github.com/AskBid/notes/wiki/OO#private-properties)
 - [Private Properties with `get` and `set`](https://github.com/AskBid/notes/wiki/OO#private-properties-with-get-and-set)
 - [Design: when to use `get` and `set`](https://github.com/AskBid/notes/wiki/OO#when-to-use-methods-over-get-and-set)
-
+- [`extends`](https://github.com/AskBid/notes/wiki/OO#extends)
+- [`super`](https://github.com/AskBid/notes/wiki/OO#super)
 
 ### [Object Orientation](https://github.com/learn-co-curriculum/fewpjs-object-orientation-in-javascript)
 
@@ -315,5 +316,129 @@ bird.speak(); // Tiki says squawk!
 bird.fly(); // Tiki flies away!
 ```
 
+<br>
 
+### `super`
+
+`super` allows a child class to access a parent's constructor from within a child's constructor. It also allows a _child class_ to access _methods_ and _properties_ from a _parent class_, but as most of these are already inherited, this is only useful when modifying _static methods_ from the _parent class_.
+```js
+class Pet {
+  constructor(name) {
+    this._name = name;
+    this._owner = null;
+  }
+
+  get name() {
+    return this._name;
+  }
+
+  get owner() {
+    return this._owner;
+  }
+
+  set owner(owner) {
+    this._owner = owner;
+  }
+
+  get speak() {
+    return `${this.name} speaks.`;
+  }
+}
+
+// Inherits from Pet
+class Dog extends Pet {
+  constructor(name, breed) {
+    super(name); /* new */
+    this.breed = breed;
+  }
+}
+
+let creature = new Pet('The Thing');
+let dog = new Dog('Spot', 'Foxhound');
+
+dog;
+// => Dog { _name: 'Spot', _owner: null, breed: 'Foxhound' }
+```
+To understand why we use `super` above think of how you would have told otherwise to send the `name` variable to all of those methods inherited that use `name` in `Pet`.
+`super` allows you to access anything in the _parent class_.
+In a child class constructor, super is used as a method and calls the parent class constructor before continuing with the child. This lets us extend a parent's constructor inside a child. If we need to define custom behavior in a child constructor, we can do so without having to override or ignore the parent.
+
+Outside of the constructor, the `super` keyword is also used, but this time, as an `object` not as a `function`. 
+In this case below, instance methods and properties are already inherited, so using `super.owner` will be the same as using `this.owner`:
+```js
+// Inherits from Pet
+class Dog extends Pet {
+  constructor(name, breed) {
+    super(name); /* new */
+    this._breed = breed;
+  }
+
+  get breed() {
+    return this._breed;
+  }
+
+  get info() {
+    if (super.owner) {
+      return `${this.name} is a ${this.breed} owned by ${super.owner}`;
+    }
+    return `${this.name} is a ${this.breed}`;
+  }
+}
+
+let charlie = new Dog('Charlie B. Barkin', 'Mutt');
+
+dog.info;
+// => 'Charlie B. Barkin is a Mutt'
+
+let lady = new Dog('Lady', 'Cocker Spaniel');
+lady.owner = 'Darling Dear';
+
+lady.info;
+// => 'Lady is a Cocker Spaniel owned by Darling Dear'
+```
+
+Using super as an object is useful in situations where a parent class contains a static method that we want to expand on in a child class:
+```js
+class Pet {
+  constructor(name) {
+    this.name = name;
+    this._owner = null;
+  }
+
+  get owner() {
+    return this._owner;
+  }
+
+  set owner(owner) {
+    this._owner = owner;
+  }
+
+  static definition() {
+    return `A pet is an animal kept primarily for a person's company.`;
+  }
+}
+
+// Inherits from Pet
+class Dog extends Pet {
+  constructor(name, breed) {
+    super(name);
+    this.breed = breed;
+  }
+
+  static definition() {
+    return (
+      super.definition() + ' Dogs are one of the most common types of pets.'
+    );
+  }
+}
+
+let creature = new Pet('The Thing');
+let dog = new Dog('Spot', 'foxhound');
+
+Pet.definition();
+Dog.definition();
+```
+In `Dog`, we are able to use `super.definition()` to access that _static method_, then add to it, in this case, _extending_ the definition to specifically reference dogs.
+
+So `super` is mainly used to expand in a _child class_ the definitions of a _parent class_.
 
