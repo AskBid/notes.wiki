@@ -441,4 +441,4 @@ Dog.definition();
 In `Dog`, we are able to use `super.definition()` to access that _static method_, then add to it, in this case, _extending_ the definition to specifically reference dogs.
 
 So `super` is mainly used to expand in a _child class_ the definitions of a _parent class_.
-
+JavaScript provide `super` for directly working with a _parent class_ _constructor_ and _inherited methods_.
