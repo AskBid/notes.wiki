@@ -461,6 +461,35 @@ A child class may include more properties or use the data differently. If you do
 
 In general, when dealing with inheritance, *the fewer levels of inheritance, the better.* If you've got great grandparent, grandparent, parent and child classes, it can be difficult to figure out which class contributes what to a child. It also makes our code more difficult to change. You may not be able to modify code on a grandparent class without fundamentally changing how a parent or child class functions. Too much inheritance can make our code inflexible.
 
+<br>
+
+### [The Inheritance Model of JavaScript is Prototypal](https://github.com/learn-co-curriculum/prototypal-oo-js-intro-to-prototypal-inheritance)
+
+Languages that allow you to "extend what's already there" are Prototypal object systems such as languages like C, Lisp, Self, and JavaScript (natively).
+- _Class model_: When we say "tree", our minds build a foggy rough idea of what all trees are like. There is a something defining tree-ness. (Plato)
+- _Prototypal model_: Everything that is, is like a something else with more specification added (Aristotele)
+
+create istances from a function, when we invoke the function with `new` before it, you can imagine an imaginary JavaScript Object being copied for use in the User function, the freshly-created, new context is changed.
+```js
+function User(name, email) {
+	this.name = name;
+	this.email = email;
+	this.sayHello = function() {
+		console.log(`Hello everybody, my name is ${this.name} whom you've been
+mailing at ${this.email}!`);
+	};
+}
+
+let lauren = new User('lauren', 'lauren@example.com');
+lauren.name //=> [6] "Lauren"
+lauren.sayHello(); //=> Hello everybody, my name is lauren whom you've been mailing at lauren@example.com!
+```
+```js
+> typeof lauren
+'object'
+> lauren.constructor
+[Function: User]
+```
 
 <br>
 
