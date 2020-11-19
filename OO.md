@@ -470,7 +470,10 @@ Languages that allow you to "extend what's already there" are Prototypal object 
 - _Class model_: When we say "tree", our minds build a foggy rough idea of what all trees are like. There is a something defining tree-ness. (Plato)
 - _Prototypal model_: Everything that is, is like a something else with more specification added (Aristotele)
 
-create istances from a function, when we invoke the function with `new` before it, you can imagine an imaginary JavaScript Object being copied for use in the User function, the freshly-created, new context is changed.
+Creating instances from a function (_Constructor functions_), when we invoke the _constructor function_ with `new` before it, you can imagine an imaginary JavaScript Object being copied for use in the User function, the freshly-created, new context is changed.
+_Constructor functions_ creations identify their constructor as the constructor name.
+The type of (`typeof`) its `prototype` attribute is `Object`.
+
 ```js
 function User(name, email) {
 	this.name = name;
@@ -509,7 +512,6 @@ let lauren = new User('Lauren', 'lauren@example.com');
 
 sarah.sayHello(); //=> // "Hello everybody, my name is sarah!"
 lauren.sayHello(); //=> // "Hello everybody, my name is Lauren!"
-```
 
 User.prototype;
 // {sayHello: ƒ, constructor: ƒ}
@@ -521,6 +523,8 @@ To prove the efficiency of sharing methods via prototype:
 ```js
 lauren.sayHello === sarah.sayHello; //=> true
 ```
+
+These days, most OO JS will be written using `class` and the ES2016 standard, but you will likely encounter and might well be interviewed on questions around the _Prototypal model_.
 
 <br>
 
