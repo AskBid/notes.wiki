@@ -524,6 +524,14 @@ To prove the efficiency of sharing methods via prototype:
 lauren.sayHello === sarah.sayHello; //=> true
 ```
 
+The following code will create only 1 definition of `razzle()`
+```js
+function Wizard(name) { this.name = name }
+["radegast", "gandalf", "harry potter", "merlin"].map( n => new Wizard(n.charAt(0).toUpperCase() + n.slice(1) ))
+Wizard.prototype.razzle = function() {
+    console.log(`${this.name} razzles you!`)
+}
+```
 These days, most OO JS will be written using `class` and the ES2016 standard, but you will likely encounter and might well be interviewed on questions around the _Prototypal model_.
 
 <br>
