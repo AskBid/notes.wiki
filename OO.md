@@ -7,6 +7,7 @@
 - [`extends`](https://github.com/AskBid/notes/wiki/OO#extends)
 - [`super`](https://github.com/AskBid/notes/wiki/OO#super)
 - [Liskov's substitution principle](https://github.com/AskBid/notes/wiki/OO#liskovs-substitution-principle)
+- [`prototype`](https://github.com/AskBid/notes/wiki/OO#the-inheritance-model-of-javascript-is-prototypal)
 
 ### [Object Orientation](https://github.com/learn-co-curriculum/fewpjs-object-orientation-in-javascript)
 
@@ -489,6 +490,36 @@ lauren.sayHello(); //=> Hello everybody, my name is lauren whom you've been mail
 'object'
 > lauren.constructor
 [Function: User]
+```
+
+_Properties_ vary from instance to instance, but _functions_ are always the same we should not instantiate them for each instance. That is why the above method to create instances is not efficient.
+We would like to tell all _instances_ of `User` that they have a shared place to find _methods_. That place is called the "`prototype`."
+```js
+function User(name, email) {
+  this.name = name;
+  this.email = email;
+}
+
+User.prototype.sayHello = function() {
+  console.log(`Hello everybody, my name is ${this.name}`);
+};
+
+let sarah = new User('sarah', 'sarah@example.com');
+let lauren = new User('Lauren', 'lauren@example.com');
+
+sarah.sayHello(); //=> // "Hello everybody, my name is sarah!"
+lauren.sayHello(); //=> // "Hello everybody, my name is Lauren!"
+```
+
+User.prototype;
+// {sayHello: ƒ, constructor: ƒ}
+typeof User.prototype;
+// object
+```
+
+To prove the efficiency of sharing methods via prototype:
+```js
+lauren.sayHello === sarah.sayHello; //=> true
 ```
 
 <br>
