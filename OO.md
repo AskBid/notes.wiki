@@ -538,9 +538,9 @@ These days, most OO JS will be written using `class` and the ES2016 standard, bu
 
 #### References:
 
--[SOLID](https://en.wikipedia.org/wiki/SOLID)
--[Static Methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/static#Examples)
--[Class Inheritance](https://javascript.info/class-inheritance)
--[Super and Extends](https://medium.com/beginners-guide-to-mobile-web-development/super-and-extends-in-javascript-es6-understanding-the-tough-parts-6120372d3420)
--[Inheritance MDN](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/Inheritance)
+- [SOLID](https://en.wikipedia.org/wiki/SOLID)
+- [Static Methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/static#Examples)
+- [Class Inheritance](https://javascript.info/class-inheritance)
+- [Super and Extends](https://medium.com/beginners-guide-to-mobile-web-development/super-and-extends-in-javascript-es6-understanding-the-tough-parts-6120372d3420)
+- [Inheritance MDN](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/Inheritance)
 
