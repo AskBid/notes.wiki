@@ -460,3 +460,20 @@ each time you want to add new more fields to be serialized, you can do something
 
 UserSerializer.new(@user).to_serialized_json(:token, :errors)
 ```
+
+Or if you want to add an hash instead:
+```ruby
+class UserSerializer
+  def initialize(user)
+    @user=user
+  end
+
+  def to_serialized_json(**additional_hash)
+    options ={
+      only: [:username, :id]
+    }
+
+    @user.as_json(options).merge(additional_hash)
+  end
+end
+```
