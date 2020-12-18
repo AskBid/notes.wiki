@@ -1,10 +1,10 @@
-
 - [using `only` and `except`](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API#removing-content-when-rendering)
 - [Using `include`](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API#using-include)
 - [Using the `--api` flag](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API#using-the---api-flag)
 - [Creating a Service Class](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API#creating-a-service-class)
 - [EXAMPLE: API from scratch](https://github.com/AskBid/js-rails-as-api-pokemon-teams-project-online-web-sp-000#backend)
 - [How to Disable CORS](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API#how-to-disable-cors)
+- [Adding Attributes to JSON Serializer](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API#adding-attributes-to-json-serializer)
 
 ***
 
@@ -433,3 +433,30 @@ This will allow you to test your APIs while developing them locally.
 We can now take a single model or all the instances of that model and render it to JSON, extracting out any specific content we do or do not want to send!
 
 Whether you are building a professional API for a company or for your own personal site, having the ability to fine tune how your data look is a critical skill that we're only just beginning to scratch the surface on.
+
+***
+
+### [Adding Attributes to JSON Serializer](https://stackoverflow.com/questions/65350032/rails-adding-attributes-to-json-serializer)
+
+```ruby
+class UserSerializer
+  def initialize(user)
+    @user=user
+  end
+
+  def to_serialized_json(*additional_fields)
+    options ={
+      only: [:username, :id, *additional_fields]
+    }
+
+    @user.to_json(options)
+  end
+end
+```
+
+each time you want to add new more fields to be serialized, you can do something like 
+```ruby
+#say this is in user_controller.rb
+
+UserSerializer.new(@user).to_serialized_json(:token, :errors)
+```
