@@ -14,6 +14,13 @@ var d = document.createElement('div');
 d.innerHTML = some_html;
 return d.firstChild;
 ```
+because the one above was returning text rather than an HTML element, I then used the following from [here](http://garystorey.com/2017/02/27/three-ways-to-create-dom-elements-without-jquery/). It creates a complete new document (`<html><head></head><body></body></html>`) and then creates an element in it, and grabs it with `firstChild`.
+```js
+var parser = new DOMParser();
+var domString = '<div class="container"><span class="intro">Hello</span> <span id="name"> World!</span></div>';
+var html = parser.parseFromString(domString, 'text/html');    
+document.body.append(html.body.firstChild);
+```
 
 ```js
 
