@@ -7,6 +7,15 @@ document.getElementsByTagName('div')
 const card = document.createElement("div");
 card.className = 'card'
 container.appendChild(card)
+```
+create element from HTML string
+```js
+var d = document.createElement('div');
+d.innerHTML = some_html;
+return d.firstChild;
+```
+
+```js
 
 bttn.setAttribute('id', toy.id)
 
