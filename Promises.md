@@ -18,7 +18,9 @@ function getScores(){
     }
   }).then((response) => response.json())
 };
+```
 
+```js
 // Request both students and scores in parallel and return a Promise for both values.
 // `Promise.all` returns a new Promise that resolves when all of its arguments resolve.
 function getStudentsAndScores(){
@@ -31,4 +33,13 @@ getStudentsAndScores()
     // both have loaded!
     console.log(students, scores);
   })
+```
+
+equivalent to:
+```js
+async function render() {
+	const students = await getStudents()
+	const scores = await getScores()
+	console.log(students, scores);
+}
 ```
