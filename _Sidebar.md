@@ -17,6 +17,7 @@
 > - [Functions](https://github.com/AskBid/notes/wiki/Functions)
 > - [Collection Methods](https://github.com/AskBid/notes/wiki/Collection-Methods)
 > - [OO Programming - Class](https://github.com/AskBid/notes/wiki/OO)
+> - [Promises](https://github.com/AskBid/notes/wiki/Promises)
 > - [Others](https://github.com/AskBid/notes/wiki/Others)
 - [APIs (Rails)](https://github.com/AskBid/notes/wiki/api-rails)
 > - [Endpoints Basic API](https://github.com/AskBid/notes/wiki/Endpoints-Basic-API)
