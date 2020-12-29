@@ -572,6 +572,21 @@ Clax.varInst
 => undefined
 ```
 
+From within a class method that variable `foo` can be accessed as `this.constructor.foo` (or `Clax.foo`).
+
+These class properties (`foo`) would not usually be accessible from to the class instance. i.e. `Clax.foo` gives 'bar' but new `Clax().foo` is `undefined`
+
+If you want to also have access to your class variable from an instance, you'll have to additionally define a getter:
+```js
+class Clax {
+    get foo() {
+        return this.constructor.foo;
+    }
+}
+
+Clax.foo = 'jees';
+```
+
 #### References:
 
 - [SOLID](https://en.wikipedia.org/wiki/SOLID)
