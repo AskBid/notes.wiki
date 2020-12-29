@@ -538,7 +538,7 @@ These days, most OO JS will be written using `class` and the ES2016 standard, bu
 <br>
 
 ### Class Variables
-```
+```js
 class Clax {
     varinst = 423;
     static variClass() {
@@ -548,19 +548,19 @@ class Clax {
 ```
 
 Static function/variable is accessible from the Class
-```
+```js
 Clax.variClass();
 //=> 42
 ```
 
 You can also assign Class variables after the Class has been defined
-```
+```js
 Clax.foo = 'jees';
 Clax.foo  //now accessible from the Class
 //=> "jees"
 ```
 
-```
+```js
 c = new Clax;
 c.varInst
 => 423
