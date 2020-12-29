@@ -8,7 +8,7 @@
 - [`super`](https://github.com/AskBid/notes/wiki/OO#super)
 - [Liskov's substitution principle](https://github.com/AskBid/notes/wiki/OO#liskovs-substitution-principle)
 - [`prototype`](https://github.com/AskBid/notes/wiki/OO#the-inheritance-model-of-javascript-is-prototypal)
-- [Class Variables]()
+- [Class Variables](https://github.com/AskBid/notes/wiki/OO#class-variables)
 
 ### [Object Orientation](https://github.com/learn-co-curriculum/fewpjs-object-orientation-in-javascript)
 
