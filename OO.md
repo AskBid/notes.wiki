@@ -8,6 +8,7 @@
 - [`super`](https://github.com/AskBid/notes/wiki/OO#super)
 - [Liskov's substitution principle](https://github.com/AskBid/notes/wiki/OO#liskovs-substitution-principle)
 - [`prototype`](https://github.com/AskBid/notes/wiki/OO#the-inheritance-model-of-javascript-is-prototypal)
+- [Class Variables]()
 
 ### [Object Orientation](https://github.com/learn-co-curriculum/fewpjs-object-orientation-in-javascript)
 
@@ -535,6 +536,41 @@ Wizard.prototype.razzle = function() {
 These days, most OO JS will be written using `class` and the ES2016 standard, but you will likely encounter and might well be interviewed on questions around the _Prototypal model_.
 
 <br>
+
+### Class Variables
+```
+class Clax {
+    varinst = 423;
+    static variClass() {
+      return 42
+    };
+};
+```
+
+Static function/variable is accessible from the Class
+```
+Clax.variClass();
+//=> 42
+```
+
+You can also assign Class variables after the Class has been defined
+```
+Clax.foo = 'jees';
+Clax.foo  //now accessible from the Class
+//=> "jees"
+```
+
+```
+c = new Clax;
+c.varInst
+=> 423
+
+c.foo
+=> undefined
+
+Clax.varInst
+=> undefined
+```
 
 #### References:
 
