@@ -587,6 +587,12 @@ class Clax {
 Clax.foo = 'jees';
 ```
 
+To get all the instances of a Class you can create a static array and store it on your constructor function:
+```js
+MyClass.allInstances = [];
+MyClass.allInstances.push(this);
+```
+
 #### References:
 
 - [SOLID](https://en.wikipedia.org/wiki/SOLID)
